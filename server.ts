@@ -138,8 +138,15 @@ async function createServer() {
     res.json({ ok: true });
   });
 
-  app.get('/photoparkindex.html', (_req: Request, res: Response) => {
-    res.sendFile(path.resolve(__dirname, 'photoparkindex.html'));
+  const rootEntry = path.resolve(__dirname, 'studiopark.html');
+  app.use('/assets', express.static(path.resolve(__dirname, 'assets')));
+
+  app.get(['/', '/studiopark.html'], (_req: Request, res: Response) => {
+    if (IS_PRODUCTION) {
+      res.sendFile(path.resolve(__dirname, 'dist', 'studiopark.html'));
+      return;
+    }
+    res.sendFile(rootEntry);
   });
 
   app.post('/api/inquiries', async (req: Request, res: Response) => {
@@ -206,14 +213,14 @@ async function createServer() {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { index: 'studiopark.html' }));
     app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+      res.sendFile(path.join(distDir, 'studiopark.html'));
     });
   }
 

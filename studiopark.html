@@ -31,7 +31,7 @@
         --charcoal-soft: #4A4640;
         --white: #FFFFFF;
         --bronze: #8B7355;
-        --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+        --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
         --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         --ease: cubic-bezier(0.16, 1, 0.3, 1);
       }
@@ -53,6 +53,7 @@
         color: var(--charcoal);
         -webkit-font-smoothing: antialiased;
         line-height: 1.6;
+        overflow-x: hidden;
       }
 
       img {
@@ -81,9 +82,30 @@
         margin: 0;
       }
 
+      section[id], div[id="top"] {
+        scroll-margin-top: 76px;
+      }
+
       :focus-visible {
         outline: 2px solid var(--charcoal);
         outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 12px;
+        z-index: 100;
+        background: var(--charcoal);
+        color: var(--ivory);
+        padding: 10px 16px;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .skip-link:focus {
+        left: 16px;
       }
 
       .container {
@@ -106,7 +128,8 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
-        padding: 14px 26px;
+        min-height: 44px;
+        padding: 12px 26px;
         font-size: 0.75rem;
         font-weight: 600;
         letter-spacing: 0.14em;
@@ -114,6 +137,7 @@
         border: 1px solid transparent;
         cursor: pointer;
         white-space: nowrap;
+        flex-shrink: 0;
         transition: background-color 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease);
       }
 
@@ -124,6 +148,11 @@
 
       .btn-dark:hover {
         background: #2e2b27;
+      }
+
+      .btn-dark:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
       }
 
       .btn-light {
@@ -150,7 +179,7 @@
       .btn-outline-dark {
         background: transparent;
         color: var(--charcoal);
-        border-color: rgba(23, 23, 23, 0.32);
+        border-color: rgba(23, 23, 23, 0.34);
       }
 
       .btn-outline-dark:hover {
@@ -212,12 +241,14 @@
         font-size: 0.875rem;
         letter-spacing: 0.02em;
         white-space: nowrap;
+        flex-shrink: 0;
         padding: 4px 0;
         opacity: 0.88;
         transition: opacity 200ms ease;
       }
 
-      .nav-link:hover {
+      .nav-link:hover,
+      .nav-link.active {
         opacity: 1;
       }
 
@@ -234,7 +265,8 @@
         transition: transform 240ms var(--ease);
       }
 
-      .nav-link:hover::after {
+      .nav-link:hover::after,
+      .nav-link.active::after {
         transform: scaleX(1);
         transform-origin: left;
       }
@@ -248,6 +280,7 @@
 
       .header-cta {
         display: none;
+        min-height: 40px;
         padding: 10px 20px;
       }
 
@@ -560,10 +593,6 @@
         transition: transform 700ms var(--ease);
       }
 
-      .media-trigger:hover .media-frame img {
-        transform: scale(1.035);
-      }
-
       .media-trigger {
         display: block;
         width: 100%;
@@ -572,6 +601,30 @@
         border: 0;
         padding: 0;
         cursor: pointer;
+      }
+
+      .media-trigger:hover .media-frame img {
+        transform: scale(1.035);
+      }
+
+      .media-overlay-badge {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(244, 240, 232, 0.94);
+        color: var(--charcoal);
+        opacity: 0;
+        transition: opacity 260ms ease;
+        pointer-events: none;
+      }
+
+      .media-trigger:hover .media-overlay-badge {
+        opacity: 1;
       }
 
       .cat-meta {
@@ -605,6 +658,7 @@
       }
 
       .filter-tab {
+        min-height: 40px;
         padding: 10px 16px;
         font-size: 0.72rem;
         font-weight: 600;
@@ -615,6 +669,7 @@
         color: var(--charcoal-soft);
         cursor: pointer;
         white-space: nowrap;
+        font-variant-numeric: tabular-nums;
         transition: background-color 200ms ease, color 200ms ease;
       }
 
@@ -639,7 +694,6 @@
           grid-template-columns: repeat(12, 1fr);
           gap: 44px 28px;
         }
-        .span-8 { grid-column: span 8; }
         .span-7 { grid-column: span 7; }
         .span-5 { grid-column: span 5; }
         .span-4 { grid-column: span 4; }
@@ -719,6 +773,10 @@
         align-items: end;
       }
 
+      .service-diptych:hover .media-frame img {
+        transform: scale(1.03);
+      }
+
       .service-focus {
         margin: 22px 0 0;
         padding: 20px 0 0;
@@ -752,6 +810,21 @@
       .pillar-card {
         padding-top: 22px;
         border-top: 1px solid rgba(23, 23, 23, 0.2);
+      }
+
+      /* About grid */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .about-grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 56px;
+        }
       }
 
       /* Contact & Form */
@@ -822,7 +895,6 @@
         border: 1px solid rgba(158, 42, 43, 0.35);
         color: #7A1F20;
         font-size: 0.875rem;
-        margin-bottom: 20px;
       }
 
       .map-frame {
@@ -881,7 +953,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 20px;
+        gap: 16px;
         min-height: 0;
         margin: 16px 0;
       }
@@ -903,12 +975,29 @@
         background: transparent;
         color: var(--ivory);
         cursor: pointer;
+        flex-shrink: 0;
         transition: background-color 200ms ease, color 200ms ease;
       }
 
       .icon-btn:hover {
         background: var(--ivory);
         color: var(--charcoal);
+      }
+
+      /* Image Fallback */
+      .img-fallback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        background: #EAE3D5;
+        color: var(--charcoal-soft);
+        padding: 24px;
+        text-align: center;
+        font-family: var(--font-serif);
+        font-size: 0.95rem;
       }
 
       /* Scroll Reveals */
@@ -942,7 +1031,9 @@
     </style>
   </head>
   <body>
-    <!-- Minimal Luxury Navigation -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
     <header id="site-header" class="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand-link">
@@ -956,11 +1047,11 @@
         </a>
 
         <nav aria-label="Primary Navigation" class="desktop-nav">
-          <a href="#top" class="nav-link">Home</a>
-          <a href="#portfolio" class="nav-link">Gallery</a>
-          <a href="#services" class="nav-link">Services</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#top" class="nav-link active" data-section-link="top">Home</a>
+          <a href="#portfolio" class="nav-link" data-section-link="portfolio">Gallery</a>
+          <a href="#services" class="nav-link" data-section-link="services">Services</a>
+          <a href="#about" class="nav-link" data-section-link="about">About</a>
+          <a href="#contact" class="nav-link" data-section-link="contact">Contact</a>
         </nav>
 
         <div class="header-actions">
@@ -997,11 +1088,13 @@
       </nav>
     </header>
 
-    <main id="top">
+    <main id="main-content">
+      <div id="top"></div>
+
       <!-- 1. Full-Viewport Cinematic Newborn Hero -->
       <section aria-label="Hero" class="hero">
         <img
-          src="./assets/aistudio/Screenshot_20261209_134251_Maps_8ab9d9df.jpg"
+          src="./assets/images/newborn-lavender-bowl.jpg"
           alt="Sleeping newborn baby in a soft lavender knit cap and outfit resting peacefully in a rustic bowl at Photo Park Studio"
           class="hero-bg"
           loading="eager"
@@ -1066,7 +1159,7 @@
           <div class="categories-grid">
             <button type="button" class="media-trigger reveal" data-filter-jump="Maternity">
               <div class="media-frame aspect-4-3">
-                <img src="./assets/aistudio/Screenshot_20261209_134516_Maps_e3e91591.jpg" alt="Maternity portrait in flowing crimson gown before arched studio window" style="object-position:50% 20%" loading="lazy" />
+                <img src="./assets/images/maternity-crimson-arch.jpg" alt="Maternity portrait in flowing crimson gown before arched studio window" style="object-position:50% 20%" loading="lazy" decoding="async" />
               </div>
               <div class="cat-meta">
                 <div>
@@ -1079,7 +1172,7 @@
 
             <button type="button" class="media-trigger reveal" data-filter-jump="Newborn">
               <div class="media-frame aspect-4-3">
-                <img src="./assets/aistudio/Screenshot_20261209_134251_Maps_8ab9d9df.jpg" alt="Sleeping newborn wrapped in lavender knit inside rustic bowl" style="object-position:50% 42%" loading="lazy" />
+                <img src="./assets/images/newborn-lavender-bowl.jpg" alt="Sleeping newborn wrapped in lavender knit inside rustic bowl" style="object-position:50% 42%" loading="lazy" decoding="async" />
               </div>
               <div class="cat-meta">
                 <div>
@@ -1092,7 +1185,7 @@
 
             <button type="button" class="media-trigger reveal" data-filter-jump="Kids">
               <div class="media-frame aspect-4-3">
-                <img src="./assets/aistudio/Screenshot_20261209_135028_Maps_e1e4f686.jpg" alt="Young girl smiling in flowing white veil at Photo Park Studio" style="object-position:50% 22%" loading="lazy" />
+                <img src="./assets/images/kids-white-veil.jpg" alt="Young girl smiling in flowing white veil at Photo Park Studio" style="object-position:50% 22%" loading="lazy" decoding="async" />
               </div>
               <div class="cat-meta">
                 <div>
@@ -1105,7 +1198,7 @@
 
             <button type="button" class="media-trigger reveal" data-filter-jump="Family">
               <div class="media-frame aspect-4-3">
-                <img src="./assets/aistudio/Screenshot_20261209_134752_Maps_616b819a.jpg" alt="Family of three seated together against floral studio arch backdrop" style="object-position:50% 24%" loading="lazy" />
+                <img src="./assets/images/family-floral-arch.jpg" alt="Family of three seated together against floral studio arch backdrop" style="object-position:50% 24%" loading="lazy" decoding="async" />
               </div>
               <div class="cat-meta">
                 <div>
@@ -1118,7 +1211,7 @@
 
             <button type="button" class="media-trigger reveal" data-filter-jump="Wedding & Events">
               <div class="media-frame aspect-4-3">
-                <img src="./assets/aistudio/Screenshot_20261209_134715_Maps_1f8103f7.jpg" alt="Couple walking hand in hand beneath falling red rose petals" style="object-position:50% 18%" loading="lazy" />
+                <img src="./assets/images/wedding-couple-petals.jpg" alt="Couple walking hand in hand beneath falling red rose petals" style="object-position:50% 18%" loading="lazy" decoding="async" />
               </div>
               <div class="cat-meta">
                 <div>
@@ -1131,7 +1224,7 @@
 
             <button type="button" class="media-trigger reveal" data-filter-jump="Commercial">
               <div class="media-frame aspect-4-3">
-                <img src="./assets/aistudio/Screenshot_20261209_135007_Maps_03574299.jpg" alt="Fine pearl and gemstone necklace photographed in studio" style="object-position:50% 50%" loading="lazy" />
+                <img src="./assets/images/commercial-pearl-necklace.jpg" alt="Fine pearl and gemstone necklace photographed in studio" style="object-position:50% 50%" loading="lazy" decoding="async" />
               </div>
               <div class="cat-meta">
                 <div>
@@ -1181,7 +1274,7 @@
           <div class="wedding-grid">
             <button type="button" class="media-trigger reveal" data-open-id="wed-rose-petals">
               <div class="media-frame aspect-3-4" style="background:#262320;">
-                <img src="./assets/aistudio/Screenshot_20261209_134715_Maps_1f8103f7.jpg" alt="Couple walking beneath falling red rose petals" style="object-position:50% 18%" loading="lazy" />
+                <img src="./assets/images/wedding-couple-petals.jpg" alt="Couple walking beneath falling red rose petals" style="object-position:50% 18%" loading="lazy" decoding="async" />
               </div>
               <h3 style="margin-top:14px; font-size:1.15rem; color:var(--white);">Promenade Amid Rose Petals</h3>
               <p style="font-size:0.78rem; color:var(--beige); margin-top:4px;">Wedding &amp; Events</p>
@@ -1189,7 +1282,7 @@
 
             <button type="button" class="media-trigger reveal" data-open-id="wed-teal-lehenga">
               <div class="media-frame aspect-3-4" style="background:#262320;">
-                <img src="./assets/aistudio/Screenshot_20261209_134616_Maps_48e299a4.jpg" alt="Bridal festive portrait in embroidered teal lehenga" style="object-position:50% 18%" loading="lazy" />
+                <img src="./assets/images/wedding-teal-lehenga.jpg" alt="Bridal festive portrait in embroidered teal lehenga" style="object-position:50% 18%" loading="lazy" decoding="async" />
               </div>
               <h3 style="margin-top:14px; font-size:1.15rem; color:var(--white);">Teal Embroidery Over-the-Shoulder</h3>
               <p style="font-size:0.78rem; color:var(--beige); margin-top:4px;">Wedding &amp; Events</p>
@@ -1197,7 +1290,7 @@
 
             <button type="button" class="media-trigger reveal" data-open-id="wed-monochrome-saree">
               <div class="media-frame aspect-3-4" style="background:#262320;">
-                <img src="./assets/aistudio/Screenshot_20261209_135243_Maps_4e886b3b.jpg" alt="Monochrome traditional bridal portrait in white saree" style="object-position:50% 18%" loading="lazy" />
+                <img src="./assets/images/wedding-monochrome-saree.jpg" alt="Monochrome traditional bridal portrait in white saree" style="object-position:50% 18%" loading="lazy" decoding="async" />
               </div>
               <h3 style="margin-top:14px; font-size:1.15rem; color:var(--white);">Monochrome Heritage Portrait</h3>
               <p style="font-size:0.78rem; color:var(--beige); margin-top:4px;">Wedding &amp; Events</p>
@@ -1267,13 +1360,13 @@
       <!-- 8. About Photo Park Studio -->
       <section id="about" class="section">
         <div class="container">
-          <div class="intro-grid reveal" style="align-items:center;">
+          <div class="about-grid reveal">
             <div class="service-diptych">
               <div class="media-frame aspect-4-5">
-                <img src="./assets/aistudio/Screenshot_20261209_134752_Maps_616b819a.jpg" alt="Family portrait at Photo Park Studio" style="object-position:50% 22%" loading="lazy" />
+                <img src="./assets/images/family-floral-arch.jpg" alt="Family portrait at Photo Park Studio" style="object-position:50% 22%" loading="lazy" decoding="async" />
               </div>
               <div class="media-frame aspect-3-4" style="margin-bottom:20px;">
-                <img src="./assets/aistudio/Screenshot_20261209_134516_Maps_e3e91591.jpg" alt="Maternity portrait by studio window" style="object-position:50% 20%" loading="lazy" />
+                <img src="./assets/images/maternity-crimson-arch.jpg" alt="Maternity portrait by studio window" style="object-position:50% 20%" loading="lazy" decoding="async" />
               </div>
             </div>
 
@@ -1454,7 +1547,7 @@
 
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:6px;">
                   <p style="font-size:0.78rem; color:var(--charcoal-soft); max-width:340px;">
-                    Submitting sends a booking request. Appointments are finalized only after studio confirmation.
+                    Submitting prepares a booking request. Appointments are finalized only after studio confirmation.
                   </p>
                   <button type="submit" id="submit-btn" class="btn btn-dark">Submit Booking Request</button>
                 </div>
@@ -1544,27 +1637,27 @@
     <script>
       (function () {
         const PORTFOLIO = [
-          { id: 'nb-lavender-bowl', title: 'Peaceful Slumber in Lavender Knit', category: 'Newborn', src: './assets/aistudio/Screenshot_20261209_134251_Maps_8ab9d9df.jpg', alt: 'Sleeping newborn baby in lavender knit cap and onesie nestled in rustic bowl', aspect: 'landscape', focal: '50% 42%' },
-          { id: 'mat-crimson-arch', title: 'Crimson Gown by the Arch Window', category: 'Maternity', src: './assets/aistudio/Screenshot_20261209_134516_Maps_e3e91591.jpg', alt: 'Expectant mother in flowing red maternity gown before arched studio window', aspect: 'portrait', focal: '50% 20%' },
-          { id: 'kids-white-veil', title: 'Whispering Veil Portrait', category: 'Kids', src: './assets/aistudio/Screenshot_20261209_135028_Maps_e1e4f686.jpg', alt: 'Young girl smiling under a flowing white tulle veil in studio light', aspect: 'landscape', focal: '50% 22%' },
-          { id: 'fam-floral-arch', title: 'Family Together Beneath the Arch', category: 'Family', src: './assets/aistudio/Screenshot_20261209_134752_Maps_616b819a.jpg', alt: 'Parents and young daughter seated together against floral studio arch', aspect: 'portrait', focal: '50% 24%' },
-          { id: 'wed-rose-petals', title: 'Promenade Amid Rose Petals', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_134715_Maps_1f8103f7.jpg', alt: 'Couple walking hand in hand beneath falling red rose petals', aspect: 'portrait', focal: '50% 18%' },
-          { id: 'com-pearl-necklace', title: 'Heirloom Pearl & Gemstone Study', category: 'Commercial', src: './assets/aistudio/Screenshot_20261209_135007_Maps_03574299.jpg', alt: 'Close-up commercial studio photograph of layered pearl and gemstone necklace', aspect: 'wide', focal: '50% 50%' },
-          { id: 'nb-mustard-cradle', title: 'Morning Smile in Cane Cradle', category: 'Newborn', src: './assets/aistudio/Screenshot_20261209_134549_Maps_b29c860d.jpg', alt: 'Baby with white bow headband smiling from a cane cradle with floral accents', aspect: 'landscape', focal: '50% 25%' },
-          { id: 'nb-black-drape', title: 'Little Eyes in Studio Contrast', category: 'Newborn', src: './assets/aistudio/Screenshot_20261209_134257_Maps_4008c9da.jpg', alt: 'Infant resting on textured black drape in front of floral arch backdrop', aspect: 'landscape', focal: '50% 38%' },
-          { id: 'mat-lavender-floral', title: 'Lavender Tulle & Botanical Crown', category: 'Maternity', src: './assets/aistudio/Screenshot_20261209_134338_Maps_e3c465c8.jpg', alt: 'Expectant mother in lavender tulle gown wearing a floral crown', aspect: 'portrait', focal: '50% 20%' },
-          { id: 'mat-hands-embrace', title: 'Gentle Hands, Shared Anticipation', category: 'Maternity', src: './assets/aistudio/Screenshot_20261209_135142_Maps_26ce08aa.jpg', alt: 'Close-up maternity frame of parents cradling baby bump', aspect: 'portrait', focal: '50% 45%' },
-          { id: 'kids-floral-crown', title: 'Little Grace in White Tulle', category: 'Kids', src: './assets/aistudio/Screenshot_20261209_134400_Maps_ca06eb19.jpg', alt: 'Toddler girl in white tulle dress and rose crown beside studio florals', aspect: 'portrait', focal: '50% 22%' },
-          { id: 'kids-tricolor-pride', title: 'Young Spirit with the Tricolor', category: 'Kids', src: './assets/aistudio/Screenshot_20261209_134543_Maps_6cd01798.jpg', alt: 'Young girl holding the Indian national flag in clean studio portrait', aspect: 'portrait', focal: '50% 20%' },
-          { id: 'fam-sibling-bond', title: 'Siblings in Pure White', category: 'Family', src: './assets/aistudio/Screenshot_20261209_135120_Maps_9422f952.jpg', alt: 'Brother carrying little sister in coordinated white knitwear', aspect: 'landscape', focal: '50% 22%' },
-          { id: 'wed-teal-lehenga', title: 'Teal Embroidery Over-the-Shoulder', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_134616_Maps_48e299a4.jpg', alt: 'Bridal festive studio portrait in embroidered teal lehenga', aspect: 'portrait', focal: '50% 18%' },
-          { id: 'wed-classical-mudra', title: 'Classical Grace in Green & Gold', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_135205_Maps_bde7d958.jpg', alt: 'Classical Bharatanatyam dancer framing mudra against cobalt backdrop', aspect: 'landscape', focal: '50% 25%' },
-          { id: 'wed-monochrome-saree', title: 'Monochrome Heritage Portrait', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_135243_Maps_4e886b3b.jpg', alt: 'Black-and-white studio portrait of smiling woman in traditional saree', aspect: 'portrait', focal: '50% 18%' },
-          { id: 'wed-golden-portrait', title: 'Festive Radiance in Green & Crimson', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_134408_Maps_ab097a85.jpg', alt: 'Traditional portrait wearing maang tikka and embroidered lehenga', aspect: 'portrait', focal: '50% 22%' },
-          { id: 'wed-classical-profile', title: 'Bharatanatyam Expression Study', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_134622_Maps_d455797d.jpg', alt: 'Portrait of classical dancer in silk costume and temple jewellery', aspect: 'landscape', focal: '50% 22%' },
-          { id: 'wed-dance-motion', title: 'Double-Exposure Classical Movement', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_135104_Maps_576e15c2.jpg', alt: 'Double-exposure photograph of classical dancer arm positions', aspect: 'landscape', focal: '50% 28%' },
-          { id: 'com-executive-portrait', title: 'Tailored Studio Portrait', category: 'Commercial', src: './assets/aistudio/Screenshot_20261209_134732_Maps_3ca10dff.jpg', alt: 'Executive studio portrait of gentleman in charcoal blazer', aspect: 'portrait', focal: '50% 18%' },
-          { id: 'com-botanical-dew', title: 'Macro Light & Dew Study', category: 'Commercial', src: './assets/aistudio/Screenshot_20261209_134847_Maps_ce9bbd29.jpg', alt: 'Macro study of water droplets resting on a botanical leaf', aspect: 'portrait', focal: '50% 50%' }
+          { id: 'nb-lavender-bowl', title: 'Peaceful Slumber in Lavender Knit', category: 'Newborn', src: './assets/images/newborn-lavender-bowl.jpg', alt: 'Sleeping newborn baby in lavender knit cap and onesie nestled in rustic bowl', aspect: 'landscape', focal: '50% 42%' },
+          { id: 'mat-crimson-arch', title: 'Crimson Gown by the Arch Window', category: 'Maternity', src: './assets/images/maternity-crimson-arch.jpg', alt: 'Expectant mother in flowing red maternity gown before arched studio window', aspect: 'portrait', focal: '50% 20%' },
+          { id: 'kids-white-veil', title: 'Whispering Veil Portrait', category: 'Kids', src: './assets/images/kids-white-veil.jpg', alt: 'Young girl smiling under a flowing white tulle veil in studio light', aspect: 'landscape', focal: '50% 22%' },
+          { id: 'fam-floral-arch', title: 'Family Together Beneath the Arch', category: 'Family', src: './assets/images/family-floral-arch.jpg', alt: 'Parents and young daughter seated together against floral studio arch', aspect: 'portrait', focal: '50% 24%' },
+          { id: 'wed-rose-petals', title: 'Promenade Amid Rose Petals', category: 'Wedding & Events', src: './assets/images/wedding-couple-petals.jpg', alt: 'Couple walking hand in hand beneath falling red rose petals', aspect: 'portrait', focal: '50% 18%' },
+          { id: 'com-pearl-necklace', title: 'Heirloom Pearl & Gemstone Study', category: 'Commercial', src: './assets/images/commercial-pearl-necklace.jpg', alt: 'Close-up commercial studio photograph of layered pearl and gemstone necklace', aspect: 'wide', focal: '50% 50%' },
+          { id: 'nb-mustard-cradle', title: 'Morning Smile in Cane Cradle', category: 'Newborn', src: './assets/images/newborn-cane-cradle.jpg', alt: 'Baby with white bow headband smiling from a cane cradle with floral accents', aspect: 'landscape', focal: '50% 25%' },
+          { id: 'nb-black-drape', title: 'Little Eyes in Studio Contrast', category: 'Newborn', src: './assets/images/newborn-studio-drape.jpg', alt: 'Infant resting on textured black drape in front of floral arch backdrop', aspect: 'landscape', focal: '50% 38%' },
+          { id: 'mat-lavender-floral', title: 'Lavender Tulle & Botanical Crown', category: 'Maternity', src: './assets/images/maternity-lavender-floral.jpg', alt: 'Expectant mother in lavender tulle gown wearing a floral crown', aspect: 'portrait', focal: '50% 20%' },
+          { id: 'mat-hands-embrace', title: 'Gentle Hands, Shared Anticipation', category: 'Maternity', src: './assets/images/maternity-hands-embrace.jpg', alt: 'Close-up maternity frame of parents cradling baby bump', aspect: 'portrait', focal: '50% 45%' },
+          { id: 'kids-floral-crown', title: 'Little Grace in White Tulle', category: 'Kids', src: './assets/images/kids-floral-crown.jpg', alt: 'Toddler girl in white tulle dress and rose crown beside studio florals', aspect: 'portrait', focal: '50% 22%' },
+          { id: 'kids-tricolor-pride', title: 'Young Spirit with the Tricolor', category: 'Kids', src: './assets/images/kids-tricolor-portrait.jpg', alt: 'Young girl holding the Indian national flag in clean studio portrait', aspect: 'portrait', focal: '50% 20%' },
+          { id: 'fam-sibling-bond', title: 'Siblings in Pure White', category: 'Family', src: './assets/images/family-siblings-white.jpg', alt: 'Brother carrying little sister in coordinated white knitwear', aspect: 'landscape', focal: '50% 22%' },
+          { id: 'wed-teal-lehenga', title: 'Teal Embroidery Over-the-Shoulder', category: 'Wedding & Events', src: './assets/images/wedding-teal-lehenga.jpg', alt: 'Bridal festive studio portrait in embroidered teal lehenga', aspect: 'portrait', focal: '50% 18%' },
+          { id: 'wed-classical-mudra', title: 'Classical Grace in Green & Gold', category: 'Wedding & Events', src: './assets/images/events-classical-mudra.jpg', alt: 'Classical Bharatanatyam dancer framing mudra against cobalt backdrop', aspect: 'landscape', focal: '50% 25%' },
+          { id: 'wed-monochrome-saree', title: 'Monochrome Heritage Portrait', category: 'Wedding & Events', src: './assets/images/wedding-monochrome-saree.jpg', alt: 'Black-and-white studio portrait of smiling woman in traditional saree', aspect: 'portrait', focal: '50% 18%' },
+          { id: 'wed-golden-portrait', title: 'Festive Radiance in Green & Crimson', category: 'Wedding & Events', src: './assets/images/wedding-golden-portrait.jpg', alt: 'Traditional portrait wearing maang tikka and embroidered lehenga', aspect: 'portrait', focal: '50% 22%' },
+          { id: 'wed-classical-profile', title: 'Bharatanatyam Expression Study', category: 'Wedding & Events', src: './assets/images/events-classical-profile.jpg', alt: 'Portrait of classical dancer in silk costume and temple jewellery', aspect: 'landscape', focal: '50% 22%' },
+          { id: 'wed-dance-motion', title: 'Double-Exposure Classical Movement', category: 'Wedding & Events', src: './assets/images/events-dance-motion.jpg', alt: 'Double-exposure photograph of classical dancer arm positions', aspect: 'landscape', focal: '50% 28%' },
+          { id: 'com-executive-portrait', title: 'Tailored Studio Portrait', category: 'Commercial', src: './assets/images/commercial-executive-portrait.jpg', alt: 'Executive studio portrait of gentleman in charcoal blazer', aspect: 'portrait', focal: '50% 18%' },
+          { id: 'com-botanical-dew', title: 'Macro Light & Dew Study', category: 'Commercial', src: './assets/images/commercial-botanical-dew.jpg', alt: 'Macro study of water droplets resting on a botanical leaf', aspect: 'portrait', focal: '50% 50%' }
         ];
 
         const SERVICES = [
@@ -1573,48 +1666,48 @@
             subtitle: 'Poised, intimate portraits before arrival',
             desc: 'A calm, celebratory portrait experience designed to highlight the quiet anticipation of motherhood—whether solo, with a partner, or including older siblings.',
             focus: ['Flowing studio gowns & curated floral sets', 'Guided posing for comfort and grace', 'Partner & family detail compositions'],
-            img1: './assets/aistudio/Screenshot_20261209_134516_Maps_e3e91591.jpg',
-            img2: './assets/aistudio/Screenshot_20261209_134338_Maps_e3c465c8.jpg'
+            img1: './assets/images/maternity-crimson-arch.jpg',
+            img2: './assets/images/maternity-lavender-floral.jpg'
           },
           {
             title: 'Newborn Photography',
             subtitle: 'Gentle, baby-led early portraits',
             desc: 'Patiently paced studio sessions crafted around feeding and soothing rhythms, using soft textures, warm wraps, and safe, attentive setups.',
             focus: ['Soft knit wraps, cradles & botanical accents', 'Unhurried, baby-first session pacing', 'Tiny hands, expressions & family keepsakes'],
-            img1: './assets/aistudio/Screenshot_20261209_134251_Maps_8ab9d9df.jpg',
-            img2: './assets/aistudio/Screenshot_20261209_134549_Maps_b29c860d.jpg'
+            img1: './assets/images/newborn-lavender-bowl.jpg',
+            img2: './assets/images/newborn-cane-cradle.jpg'
           },
           {
             title: 'Kids Photography',
             subtitle: 'Playful presence, natural expressions',
             desc: 'From milestone birthdays to expressive studio themes, our kids sessions invite curiosity and authentic smiles in a relaxed studio space.',
             focus: ['Milestone & birthday portrait themes', 'Natural movement & candid expression', 'Classic studio lighting with vibrant clarity'],
-            img1: './assets/aistudio/Screenshot_20261209_135028_Maps_e1e4f686.jpg',
-            img2: './assets/aistudio/Screenshot_20261209_134400_Maps_ca06eb19.jpg'
+            img1: './assets/images/kids-white-veil.jpg',
+            img2: './assets/images/kids-floral-crown.jpg'
           },
           {
             title: 'Family Photography',
             subtitle: 'Portraits built to stay on your walls',
             desc: 'Thoughtfully composed portraits for parents, children, siblings, and extended generations—celebrating connection without stiff, overly posed framing.',
             focus: ['Parents, siblings & multi-generational groupings', 'Balanced studio backdrops and clean tonal palettes', 'Print-ready framing for home display'],
-            img1: './assets/aistudio/Screenshot_20261209_134752_Maps_616b819a.jpg',
-            img2: './assets/aistudio/Screenshot_20261209_135120_Maps_9422f952.jpg'
+            img1: './assets/images/family-floral-arch.jpg',
+            img2: './assets/images/family-siblings-white.jpg'
           },
           {
             title: 'Wedding & Event Photography',
             subtitle: 'Couples, cultural grace & celebrations',
             desc: 'Refined visual storytelling for pre-wedding couple portraits, traditional attire sessions, classical dance milestones, and cherished family gatherings.',
             focus: ['Couple & pre-wedding editorial portraits', 'Traditional attire & cultural stage portraiture', 'Celebration & ceremony coverage on inquiry'],
-            img1: './assets/aistudio/Screenshot_20261209_134715_Maps_1f8103f7.jpg',
-            img2: './assets/aistudio/Screenshot_20261209_134616_Maps_48e299a4.jpg'
+            img1: './assets/images/wedding-couple-petals.jpg',
+            img2: './assets/images/wedding-teal-lehenga.jpg'
           },
           {
             title: 'Commercial Photography',
             subtitle: 'Products, craft & executive portraiture',
             desc: 'Clean, high-detail photography for jewellery, artisanal products, brand lookbooks, and professional executive portraits tailored to your visual identity.',
             focus: ['Jewellery & fine product macro detail', 'Executive & creative founder portraits', 'Consistent lighting for brand catalogs'],
-            img1: './assets/aistudio/Screenshot_20261209_135007_Maps_03574299.jpg',
-            img2: './assets/aistudio/Screenshot_20261209_134732_Maps_3ca10dff.jpg'
+            img1: './assets/images/commercial-pearl-necklace.jpg',
+            img2: './assets/images/commercial-executive-portrait.jpg'
           }
         ];
 
@@ -1624,6 +1717,19 @@
         let lightboxIndex = -1;
 
         document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+
+        // Attach graceful fallback to static images
+        function attachImageFallback(img) {
+          img.addEventListener('error', function () {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = '1';
+            const box = document.createElement('div');
+            box.className = 'img-fallback';
+            box.textContent = img.alt || 'Photo Park Studio';
+            img.replaceWith(box);
+          });
+        }
+        document.querySelectorAll('img').forEach(attachImageFallback);
 
         // Header scroll state & mobile drawer
         const header = document.getElementById('site-header');
@@ -1644,7 +1750,16 @@
         mobileBtn.addEventListener('click', function () {
           const open = mobileDrawer.classList.toggle('open');
           mobileBtn.setAttribute('aria-expanded', String(open));
+          mobileBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
           syncHeader();
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+            mobileDrawer.classList.remove('open');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            syncHeader();
+          }
         });
 
         document.querySelectorAll('[data-mobile-link]').forEach(function (el) {
@@ -1654,6 +1769,22 @@
             syncHeader();
           });
         });
+
+        // Active nav highlighting on scroll
+        const sectionIds = ['top', 'portfolio', 'services', 'about', 'contact'];
+        const navLinks = document.querySelectorAll('[data-section-link]');
+        function updateActiveNav() {
+          const scrollPos = window.scrollY + 140;
+          let current = 'top';
+          sectionIds.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el && el.offsetTop <= scrollPos) current = id;
+          });
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('data-section-link') === current);
+          });
+        }
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
 
         // Render Gallery Tabs & Asymmetric Grid
         const tabsEl = document.getElementById('gallery-tabs');
@@ -1668,7 +1799,7 @@
             btn.className = 'filter-tab' + (cat === activeCategory ? ' active' : '');
             btn.setAttribute('role', 'tab');
             btn.setAttribute('aria-selected', String(cat === activeCategory));
-            btn.textContent = cat + ' (' + count + ')';
+            btn.textContent = cat + ' · ' + count;
             btn.addEventListener('click', function () {
               activeCategory = cat;
               renderTabs();
@@ -1700,13 +1831,16 @@
             art.innerHTML =
               '<button type="button" class="media-trigger" aria-label="View ' + item.title + ' fullscreen">' +
               '<div class="media-frame ' + layout.ratio + '">' +
-              '<img src="' + item.src + '" alt="' + item.alt + '" loading="lazy" style="object-position:' + item.focal + '" />' +
+              '<img src="' + item.src + '" alt="' + item.alt + '" loading="lazy" decoding="async" style="object-position:' + item.focal + '" />' +
+              '<span class="media-overlay-badge" aria-hidden="true">⤢</span>' +
               '</div>' +
               '<div class="plate-caption">' +
               '<h3>' + item.title + '</h3>' +
               '<span class="plate-cat">' + item.category + '</span>' +
               '</div>' +
               '</button>';
+            const imgEl = art.querySelector('img');
+            if (imgEl) attachImageFallback(imgEl);
             art.querySelector('button').addEventListener('click', function () {
               openLightbox(currentFiltered, idx);
             });
@@ -1744,8 +1878,8 @@
           const focusItems = svc.focus.map(function (f) { return '<li>— ' + f + '</li>'; }).join('');
           row.innerHTML =
             '<div class="service-media service-diptych">' +
-            '<div class="media-frame aspect-4-5"><img src="' + svc.img1 + '" alt="' + svc.title + '" style="object-position:50% 20%" loading="lazy" /></div>' +
-            '<div class="media-frame aspect-3-4" style="margin-bottom:20px;"><img src="' + svc.img2 + '" alt="' + svc.title + '" style="object-position:50% 20%" loading="lazy" /></div>' +
+            '<div class="media-frame aspect-4-5"><img src="' + svc.img1 + '" alt="' + svc.title + '" style="object-position:50% 20%" loading="lazy" decoding="async" /></div>' +
+            '<div class="media-frame aspect-3-4" style="margin-bottom:20px;"><img src="' + svc.img2 + '" alt="' + svc.title + '" style="object-position:50% 20%" loading="lazy" decoding="async" /></div>' +
             '</div>' +
             '<div class="service-copy">' +
             '<span class="eyebrow">0' + (idx + 1) + '.</span>' +
@@ -1757,6 +1891,7 @@
             '<button type="button" class="btn btn-dark" data-book-service="' + svc.title + '">Inquire About This Session →</button>' +
             '</div>' +
             '</div>';
+          row.querySelectorAll('img').forEach(attachImageFallback);
           servicesEl.appendChild(row);
         });
 
@@ -1825,7 +1960,7 @@
           if (e.key === 'ArrowRight') stepLightbox(1);
         });
 
-        // Booking Inquiry Form validation + progressive submission
+        // Booking Inquiry Form validation + standalone / backend submission
         const dateInput = document.getElementById('f-date');
         const todayStr = new Date().toISOString().slice(0, 10);
         dateInput.min = todayStr;
@@ -1840,6 +1975,14 @@
           if (!el) return;
           el.textContent = msg || '';
           el.style.display = msg ? 'block' : 'none';
+        }
+
+        function escapeHtml(text) {
+          return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
         }
 
         formEl.addEventListener('submit', async function (e) {
@@ -1886,9 +2029,11 @@
           }
 
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending Request...';
+          submitBtn.textContent = 'Preparing Request...';
 
           let referenceId = 'PPS-' + todayStr.replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
+          let recordedOnServer = false;
+
           try {
             const res = await fetch('/api/inquiries', {
               method: 'POST',
@@ -1898,38 +2043,57 @@
             if (res.ok) {
               const json = await res.json();
               if (json.referenceId) referenceId = json.referenceId;
+              recordedOnServer = Boolean(json.success);
             }
           } catch {
-            // When hosted statically on WordPress/cPanel without /api/inquiries,
-            // proceed cleanly with direct WhatsApp confirmation dispatch.
+            // Standalone static hosting mode: proceeds seamlessly to WhatsApp & call dispatch
           } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Submit Booking Request';
           }
 
-          const waText = encodeURIComponent(
+          const summaryPlain =
             'Hello Photo Park Studio, booking request ' + referenceId +
             ' for ' + payload.service +
             ' on ' + payload.preferredDate + ' (' + payload.preferredTime + ').' +
             ' Name: ' + payload.name + ', Phone: ' + payload.phone +
-            (payload.message ? ', Notes: ' + payload.message : '')
-          );
+            (payload.email ? ', Email: ' + payload.email : '') +
+            (payload.message ? ', Notes: ' + payload.message : '');
+
+          const waText = encodeURIComponent(summaryPlain);
 
           formEl.style.display = 'none';
           confirmEl.style.display = 'block';
           confirmEl.innerHTML =
             '<p class="eyebrow">Booking Request Prepared · Pending Studio Confirmation</p>' +
-            '<h3 style="font-size:2rem; margin-top:6px;">Thank You, ' + payload.name.replace(/</g, '&lt;') + '</h3>' +
-            '<p style="margin-top:14px; color:var(--charcoal-soft);">Reference <strong style="color:var(--charcoal);">' + referenceId + '</strong>. Please note this does not reserve a slot until our studio confirms availability with you at <strong>' + payload.phone.replace(/</g, '&lt;') + '</strong>.</p>' +
+            '<h3 style="font-size:2rem; margin-top:6px;">Thank You, ' + escapeHtml(payload.name) + '</h3>' +
+            '<p style="margin-top:14px; color:var(--charcoal-soft);">Reference <strong style="color:var(--charcoal);">' + referenceId + '</strong>. Please note this does not reserve a slot until Photo Park Studio confirms availability with you directly at <strong>' + escapeHtml(payload.phone) + '</strong>.</p>' +
             '<div style="margin-top:20px; padding:18px; background:var(--ivory); border:1px solid rgba(23,23,23,0.1); font-size:0.9rem; display:grid; gap:8px;">' +
-            '<div><strong>Service:</strong> ' + payload.service + '</div>' +
-            '<div><strong>Preferred Date:</strong> ' + payload.preferredDate + '</div>' +
-            '<div><strong>Preferred Time:</strong> ' + payload.preferredTime + '</div>' +
+            '<div><strong>Service:</strong> ' + escapeHtml(payload.service) + '</div>' +
+            '<div><strong>Preferred Date:</strong> ' + escapeHtml(payload.preferredDate) + '</div>' +
+            '<div><strong>Preferred Time:</strong> ' + escapeHtml(payload.preferredTime) + '</div>' +
+            (payload.message ? '<div><strong>Notes:</strong> ' + escapeHtml(payload.message) + '</div>' : '') +
             '</div>' +
-            '<div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px;">' +
-            '<a href="https://wa.me/917507193291?text=' + waText + '" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Send Summary via WhatsApp</a>' +
-            '<button type="button" id="reset-form-btn" class="btn btn-outline-dark">Submit Another Request</button>' +
+            '<p style="margin-top:16px; font-size:0.82rem; color:var(--charcoal-soft);">' +
+            (recordedOnServer
+              ? 'Your inquiry has been logged. For the quickest reply, tap below to send your request on WhatsApp.'
+              : 'Tap below to send your inquiry summary directly to Photo Park Studio on WhatsApp or call +91 75071 93291.') +
+            '</p>' +
+            '<div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:12px;">' +
+            '<a href="https://wa.me/917507193291?text=' + waText + '" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Send Request via WhatsApp</a>' +
+            '<button type="button" id="copy-summary-btn" class="btn btn-outline-dark">Copy Summary</button>' +
+            '<button type="button" id="reset-form-btn" class="btn btn-outline-dark">New Request</button>' +
             '</div>';
+
+          document.getElementById('copy-summary-btn').addEventListener('click', function () {
+            const btn = this;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(summaryPlain).then(function () {
+                btn.textContent = 'Copied ✓';
+                setTimeout(function () { btn.textContent = 'Copy Summary'; }, 2000);
+              });
+            }
+          });
 
           document.getElementById('reset-form-btn').addEventListener('click', function () {
             formEl.reset();
