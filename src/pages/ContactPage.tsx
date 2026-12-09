@@ -121,6 +121,9 @@ export function ContactPage({ initialService }: ContactPageProps) {
     setFieldErrors({});
     setIsSubmitting(true);
 
+    const todayStamp = getTodayDateString().replace(/-/g, '');
+    const fallbackRef = `PPS-${todayStamp}-${Math.floor(1000 + Math.random() * 9000)}`;
+
     try {
       const res = await fetch('/api/inquiries', {
         method: 'POST',
@@ -128,29 +131,45 @@ export function ContactPage({ initialService }: ContactPageProps) {
         body: JSON.stringify(form),
       });
 
-      const payload = await res.json();
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const payload = await res.json();
 
-      if (!res.ok || !payload.success) {
-        if (payload.errors && typeof payload.errors === 'object') {
-          setFieldErrors(payload.errors);
+        if (!res.ok || !payload.success) {
+          if (payload.errors && typeof payload.errors === 'object') {
+            setFieldErrors(payload.errors);
+          }
+          setFormErrorBanner(
+            payload.message ||
+              'Unable to submit your request right now. Please call or message +91 75071 93291.'
+          );
+          return;
         }
-        setFormErrorBanner(
-          payload.message ||
-            'Unable to submit your request right now. Please call or message +91 75071 93291.'
-        );
+
+        setConfirmation({
+          referenceId: payload.referenceId || fallbackRef,
+          submittedAt: payload.submittedAt || new Date().toISOString(),
+          webhookForwarded: Boolean(payload.webhookForwarded),
+          data: { ...form },
+        });
         return;
       }
 
+      // Static hosting (e.g. Vercel without Express backend): proceed cleanly to WhatsApp dispatch
       setConfirmation({
-        referenceId: payload.referenceId,
-        submittedAt: payload.submittedAt,
-        webhookForwarded: Boolean(payload.webhookForwarded),
+        referenceId: fallbackRef,
+        submittedAt: new Date().toISOString(),
+        webhookForwarded: false,
         data: { ...form },
       });
     } catch {
-      setFormErrorBanner(
-        'Network error while sending your inquiry. Please verify your connection or reach us directly on WhatsApp or phone.'
-      );
+      // Offline/static fallback: show prepared booking summary with WhatsApp & call buttons
+      setConfirmation({
+        referenceId: fallbackRef,
+        submittedAt: new Date().toISOString(),
+        webhookForwarded: false,
+        data: { ...form },
+      });
     } finally {
       setIsSubmitting(false);
     }
