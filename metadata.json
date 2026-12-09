@@ -1,0 +1,6 @@
+{
+  "name": "Photo Park Studio",
+  "description": "Luxury editorial photography studio in Samarth Nagar, Chhatrapati Sambhajinagar specializing in newborn, maternity, kids, family, wedding, and commercial photography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

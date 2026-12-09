@@ -1,0 +1,1959 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Park Studio | Luxury Photography Studio in Chhatrapati Sambhajinagar</title>
+    <meta
+      name="description"
+      content="Photo Park Studio in Samarth Nagar, Chhatrapati Sambhajinagar — capturing timeless newborn, maternity, kids, family, wedding, and commercial photography."
+    />
+    <meta property="og:title" content="Photo Park Studio | Luxury Photography Studio" />
+    <meta
+      property="og:description"
+      content="Capturing life's most precious memories with care, creativity and timeless photography in Samarth Nagar, Chhatrapati Sambhajinagar."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ivory: #F4F0E8;
+        --ivory-muted: #EFEAE0;
+        --parchment: #ECE6DA;
+        --beige: #D8C9B5;
+        --charcoal: #171717;
+        --charcoal-soft: #4A4640;
+        --white: #FFFFFF;
+        --bronze: #8B7355;
+        --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+        --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--ivory);
+        color: var(--charcoal);
+        font-family: var(--font-sans);
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--ivory);
+        color: var(--charcoal);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button, input, select, textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      h1, h2, h3, h4 {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-weight: 500;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--charcoal);
+        outline-offset: 3px;
+      }
+
+      .container {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding-left: clamp(20px, 4vw, 48px);
+        padding-right: clamp(20px, 4vw, 48px);
+      }
+
+      .eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--charcoal-soft);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 26px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        border: 1px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease);
+      }
+
+      .btn-dark {
+        background: var(--charcoal);
+        color: var(--ivory);
+      }
+
+      .btn-dark:hover {
+        background: #2e2b27;
+      }
+
+      .btn-light {
+        background: var(--ivory);
+        color: var(--charcoal);
+      }
+
+      .btn-light:hover {
+        background: var(--beige);
+      }
+
+      .btn-outline-light {
+        background: rgba(23, 23, 23, 0.28);
+        color: var(--white);
+        border-color: rgba(244, 240, 232, 0.55);
+        backdrop-filter: blur(4px);
+      }
+
+      .btn-outline-light:hover {
+        background: var(--ivory);
+        color: var(--charcoal);
+      }
+
+      .btn-outline-dark {
+        background: transparent;
+        color: var(--charcoal);
+        border-color: rgba(23, 23, 23, 0.32);
+      }
+
+      .btn-outline-dark:hover {
+        background: var(--charcoal);
+        color: var(--ivory);
+        border-color: var(--charcoal);
+      }
+
+      /* Header */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 40;
+        transition: background-color 280ms var(--ease), color 280ms var(--ease), border-color 280ms var(--ease);
+        border-bottom: 1px solid rgba(244, 240, 232, 0.15);
+        color: var(--white);
+      }
+
+      .site-header.scrolled {
+        background: rgba(244, 240, 232, 0.96);
+        backdrop-filter: blur(10px);
+        color: var(--charcoal);
+        border-bottom-color: rgba(23, 23, 23, 0.1);
+      }
+
+      .header-inner {
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-wordmark {
+        font-family: var(--font-serif);
+        font-size: 1.2rem;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      .desktop-nav {
+        display: none;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .nav-link {
+        position: relative;
+        font-size: 0.875rem;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        padding: 4px 0;
+        opacity: 0.88;
+        transition: opacity 200ms ease;
+      }
+
+      .nav-link:hover {
+        opacity: 1;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 100%;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 240ms var(--ease);
+      }
+
+      .nav-link:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .header-cta {
+        display: none;
+        padding: 10px 20px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .mobile-drawer {
+        display: none;
+        background: var(--ivory);
+        color: var(--charcoal);
+        border-top: 1px solid rgba(23, 23, 23, 0.1);
+        padding: 20px 20px 28px;
+      }
+
+      .mobile-drawer.open {
+        display: block;
+      }
+
+      .mobile-nav-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mobile-nav-list a {
+        padding: 14px 4px;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+        font-size: 1rem;
+      }
+
+      .mobile-drawer-actions {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      @media (min-width: 768px) {
+        .desktop-nav {
+          display: flex;
+        }
+        .header-cta {
+          display: inline-flex;
+        }
+        .menu-toggle {
+          display: none;
+        }
+        .mobile-drawer {
+          display: none !important;
+        }
+      }
+
+      /* Full-Viewport Cinematic Hero */
+      .hero {
+        position: relative;
+        width: 100%;
+        min-height: 100svh;
+        height: 100svh;
+        min-height: 620px;
+        max-height: 980px;
+        background: var(--charcoal);
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 38%;
+        animation: heroZoom 1.2s var(--ease) forwards;
+      }
+
+      @keyframes heroZoom {
+        from { transform: scale(1.045); opacity: 0.9; }
+        to { transform: scale(1); opacity: 1; }
+      }
+
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(16, 15, 14, 0.9) 0%,
+          rgba(16, 15, 14, 0.38) 40%,
+          rgba(16, 15, 14, 0.16) 72%,
+          rgba(16, 15, 14, 0.48) 100%
+        );
+      }
+
+      .hero-side-scrim {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-bg {
+          object-position: 54% 42%;
+        }
+        .hero-side-scrim {
+          display: block;
+          position: absolute;
+          inset: 0;
+          width: 55%;
+          background: linear-gradient(to right, rgba(16, 15, 14, 0.65), rgba(16, 15, 14, 0.22), transparent);
+        }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding-top: 112px;
+        padding-bottom: clamp(36px, 6vh, 68px);
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        animation: heroRise 0.8s var(--ease) both;
+      }
+
+      @keyframes heroRise {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-content {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .hero-copy {
+        max-width: 680px;
+      }
+
+      .hero-kicker {
+        font-size: 0.75rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--beige);
+        margin-bottom: 14px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 4.6vw, 3.85rem);
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        color: var(--white);
+      }
+
+      .hero-sub {
+        margin-top: 18px;
+        font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+        line-height: 1.65;
+        color: rgba(244, 240, 232, 0.9);
+        max-width: 500px;
+      }
+
+      .hero-actions {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .scroll-cue {
+        display: none;
+        align-items: center;
+        gap: 12px;
+        background: transparent;
+        border: 0;
+        color: var(--beige);
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        cursor: pointer;
+        padding: 4px 0;
+      }
+
+      .scroll-cue:hover {
+        color: var(--white);
+      }
+
+      .scroll-circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(216, 201, 181, 0.45);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        animation: gentleFloat 2.2s ease-in-out infinite;
+      }
+
+      @keyframes gentleFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(4px); }
+      }
+
+      @media (min-width: 640px) {
+        .scroll-cue {
+          display: inline-flex;
+        }
+      }
+
+      /* Sections */
+      .section {
+        padding-top: clamp(64px, 8vw, 112px);
+        padding-bottom: clamp(64px, 8vw, 112px);
+      }
+
+      .section-muted {
+        background: var(--ivory-muted);
+        border-top: 1px solid rgba(23, 23, 23, 0.09);
+      }
+
+      .section-parchment {
+        background: var(--parchment);
+        border-top: 1px solid rgba(23, 23, 23, 0.09);
+        border-bottom: 1px solid rgba(23, 23, 23, 0.09);
+      }
+
+      .section-dark {
+        background: var(--charcoal);
+        color: var(--ivory);
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      @media (min-width: 1024px) {
+        .intro-grid {
+          grid-template-columns: 4fr 8fr;
+          gap: 48px;
+        }
+      }
+
+      .section-heading {
+        font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+        line-height: 1.16;
+      }
+
+      .body-lead {
+        margin-top: 22px;
+        font-size: clamp(1rem, 1.25vw, 1.125rem);
+        line-height: 1.78;
+        color: var(--charcoal-soft);
+        max-width: 68ch;
+      }
+
+      .section-header-row {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 44px;
+      }
+
+      @media (min-width: 640px) {
+        .section-header-row {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      /* Categories Grid */
+      .categories-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px 28px;
+      }
+
+      @media (min-width: 640px) {
+        .categories-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .categories-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 48px 32px;
+        }
+      }
+
+      .media-frame {
+        position: relative;
+        overflow: hidden;
+        background: #E5DDD0;
+      }
+
+      .media-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 700ms var(--ease);
+      }
+
+      .media-trigger:hover .media-frame img {
+        transform: scale(1.035);
+      }
+
+      .media-trigger {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .cat-meta {
+        margin-top: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .cat-meta h3 {
+        font-size: 1.35rem;
+      }
+
+      .cat-meta p {
+        font-size: 0.875rem;
+        color: var(--charcoal-soft);
+        margin-top: 4px;
+      }
+
+      /* Asymmetric Editorial Gallery */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+        margin-bottom: 40px;
+      }
+
+      .filter-tab {
+        padding: 10px 16px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: 0;
+        background: var(--parchment);
+        color: var(--charcoal-soft);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 200ms ease, color 200ms ease;
+      }
+
+      .filter-tab:hover {
+        background: var(--beige);
+        color: var(--charcoal);
+      }
+
+      .filter-tab.active {
+        background: var(--charcoal);
+        color: var(--ivory);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px 28px;
+      }
+
+      @media (min-width: 768px) {
+        .gallery-grid {
+          grid-template-columns: repeat(12, 1fr);
+          gap: 44px 28px;
+        }
+        .span-8 { grid-column: span 8; }
+        .span-7 { grid-column: span 7; }
+        .span-5 { grid-column: span 5; }
+        .span-4 { grid-column: span 4; }
+      }
+
+      .aspect-4-3 { aspect-ratio: 4 / 3; }
+      .aspect-3-4 { aspect-ratio: 3 / 4; }
+      .aspect-16-10 { aspect-ratio: 16 / 10; }
+      .aspect-4-5 { aspect-ratio: 4 / 5; }
+
+      .plate-caption {
+        margin-top: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.1);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .plate-caption h3 {
+        font-size: 1.08rem;
+      }
+
+      .plate-cat {
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--charcoal-soft);
+        flex-shrink: 0;
+      }
+
+      /* Wedding Spotlight */
+      .wedding-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      @media (min-width: 768px) {
+        .wedding-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      /* Services */
+      .service-row {
+        padding: 52px 0;
+        border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .service-row:last-child {
+        border-bottom: 0;
+      }
+
+      @media (min-width: 1024px) {
+        .service-row {
+          grid-template-columns: 6fr 6fr;
+          gap: 56px;
+        }
+        .service-row.reverse .service-media {
+          order: 2;
+        }
+        .service-row.reverse .service-copy {
+          order: 1;
+        }
+      }
+
+      .service-diptych {
+        display: grid;
+        grid-template-columns: 8fr 4fr;
+        gap: 14px;
+        align-items: end;
+      }
+
+      .service-focus {
+        margin: 22px 0 0;
+        padding: 20px 0 0;
+        list-style: none;
+        border-top: 1px solid rgba(23, 23, 23, 0.1);
+        font-size: 0.9rem;
+        display: grid;
+        gap: 8px;
+      }
+
+      /* Pillars */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      @media (min-width: 640px) {
+        .pillars-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .pillars-grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 36px;
+        }
+      }
+
+      .pillar-card {
+        padding-top: 22px;
+        border-top: 1px solid rgba(23, 23, 23, 0.2);
+      }
+
+      /* Contact & Form */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      @media (min-width: 1024px) {
+        .contact-grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 64px;
+          align-items: start;
+        }
+      }
+
+      .form-panel {
+        background: var(--white);
+        border: 1px solid rgba(23, 23, 23, 0.12);
+        padding: clamp(24px, 4vw, 48px);
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 640px) {
+        .form-row-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .field-input {
+        width: 100%;
+        padding: 12px 14px;
+        background: rgba(244, 240, 232, 0.55);
+        border: 1px solid rgba(23, 23, 23, 0.22);
+        font-size: 0.9rem;
+        transition: border-color 180ms ease;
+      }
+
+      .field-input:focus {
+        border-color: var(--charcoal);
+        outline: none;
+      }
+
+      .field-error {
+        margin-top: 6px;
+        font-size: 0.75rem;
+        color: #9E2A2B;
+      }
+
+      .alert-error {
+        padding: 14px 16px;
+        background: #FAF0EE;
+        border: 1px solid rgba(158, 42, 43, 0.35);
+        color: #7A1F20;
+        font-size: 0.875rem;
+        margin-bottom: 20px;
+      }
+
+      .map-frame {
+        border: 1px solid rgba(23, 23, 23, 0.15);
+        background: #EAE3D5;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+      }
+
+      .map-frame iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--charcoal);
+        color: var(--ivory);
+        padding: 68px 0 36px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 44px;
+        padding-bottom: 48px;
+        border-bottom: 1px solid rgba(244, 240, 232, 0.15);
+      }
+
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 5fr 3fr 4fr;
+        }
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(20, 19, 18, 0.96);
+        color: var(--ivory);
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(16px, 3vw, 40px);
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox-stage {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        min-height: 0;
+        margin: 16px 0;
+      }
+
+      .lightbox-stage img {
+        max-height: 74vh;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(244, 240, 232, 0.25);
+        background: transparent;
+        color: var(--ivory);
+        cursor: pointer;
+        transition: background-color 200ms ease, color 200ms ease;
+      }
+
+      .icon-btn:hover {
+        background: var(--ivory);
+        color: var(--charcoal);
+      }
+
+      /* Scroll Reveals */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .hero-bg, .hero-content, .scroll-circle {
+          animation: none !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .media-frame img {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Minimal Luxury Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3" y="6" width="26" height="20" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="16" cy="16" r="2" fill="currentColor" />
+            <path d="M11 6L13 3.5H19L21 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-wordmark">Photo Park Studio</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="desktop-nav">
+          <a href="#top" class="nav-link">Home</a>
+          <a href="#portfolio" class="nav-link">Gallery</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-light header-cta" id="header-cta">Book a Shoot</a>
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-drawer" aria-label="Mobile Navigation" class="mobile-drawer">
+        <div class="mobile-nav-list">
+          <a href="#top" data-mobile-link>Home</a>
+          <a href="#portfolio" data-mobile-link>Gallery</a>
+          <a href="#services" data-mobile-link>Services</a>
+          <a href="#about" data-mobile-link>About</a>
+          <a href="#contact" data-mobile-link>Contact</a>
+        </div>
+        <div class="mobile-drawer-actions">
+          <a href="#contact" data-mobile-link class="btn btn-dark">Book a Photoshoot</a>
+          <a href="tel:+917507193291" class="btn btn-outline-dark">Call +91 75071 93291</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- 1. Full-Viewport Cinematic Newborn Hero -->
+      <section aria-label="Hero" class="hero">
+        <img
+          src="./assets/aistudio/Screenshot_20261209_134251_Maps_8ab9d9df.jpg"
+          alt="Sleeping newborn baby in a soft lavender knit cap and outfit resting peacefully in a rustic bowl at Photo Park Studio"
+          class="hero-bg"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-side-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-copy">
+            <p class="hero-kicker">Samarth Nagar · Chhatrapati Sambhajinagar</p>
+            <h1 class="hero-title">Every Little Moment, A Beautiful Story.</h1>
+            <p class="hero-sub">
+              Capturing life's most precious memories with care, creativity and timeless photography.
+            </p>
+            <div class="hero-actions">
+              <a href="#portfolio" class="btn btn-light">Explore Portfolio →</a>
+              <a href="#contact" class="btn btn-outline-light">Book a Photoshoot</a>
+            </div>
+          </div>
+
+          <a href="#studio-intro" class="scroll-cue" aria-label="Scroll to studio introduction">
+            <span>Scroll</span>
+            <span class="scroll-circle" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Studio Introduction -->
+      <section id="studio-intro" class="section">
+        <div class="container intro-grid reveal">
+          <div>
+            <p class="eyebrow">The Studio</p>
+            <p style="margin-top:8px; font-size:0.9rem; color:var(--charcoal-soft);">
+              Photo Park Studio · Samarth Nagar
+            </p>
+          </div>
+          <div>
+            <h2 class="section-heading">Quiet artistry for the chapters you never want to forget.</h2>
+            <p class="body-lead">
+              Based in Samarth Nagar, Chhatrapati Sambhajinagar, Photo Park Studio approaches every portrait session with unhurried care, refined studio lighting, and genuine warmth. From a newborn’s earliest days to family milestones, wedding celebrations, and commercial commissions, each frame is composed to remain meaningful for decades.
+            </p>
+            <div style="margin-top:28px; display:flex; flex-wrap:wrap; gap:24px; align-items:center;">
+              <a href="#about" class="nav-link" style="font-size:0.75rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;">Read Our Studio Story →</a>
+              <a href="tel:+917507193291" style="font-size:0.75rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--charcoal-soft);">Studio Line · +91 75071 93291</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Featured Photography Categories -->
+      <section class="section section-muted">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="eyebrow">Specialties</p>
+              <h2 class="section-heading" style="margin-top:8px;">Photography Services &amp; Genres</h2>
+            </div>
+            <a href="#services" class="nav-link" style="font-size:0.75rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;">Explore All Services →</a>
+          </div>
+
+          <div class="categories-grid">
+            <button type="button" class="media-trigger reveal" data-filter-jump="Maternity">
+              <div class="media-frame aspect-4-3">
+                <img src="./assets/aistudio/Screenshot_20261209_134516_Maps_e3e91591.jpg" alt="Maternity portrait in flowing crimson gown before arched studio window" style="object-position:50% 20%" loading="lazy" />
+              </div>
+              <div class="cat-meta">
+                <div>
+                  <h3>Maternity</h3>
+                  <p>Graceful portraits celebrating motherhood</p>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </button>
+
+            <button type="button" class="media-trigger reveal" data-filter-jump="Newborn">
+              <div class="media-frame aspect-4-3">
+                <img src="./assets/aistudio/Screenshot_20261209_134251_Maps_8ab9d9df.jpg" alt="Sleeping newborn wrapped in lavender knit inside rustic bowl" style="object-position:50% 42%" loading="lazy" />
+              </div>
+              <div class="cat-meta">
+                <div>
+                  <h3>Newborn</h3>
+                  <p>Gentle styling for earliest milestones</p>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </button>
+
+            <button type="button" class="media-trigger reveal" data-filter-jump="Kids">
+              <div class="media-frame aspect-4-3">
+                <img src="./assets/aistudio/Screenshot_20261209_135028_Maps_e1e4f686.jpg" alt="Young girl smiling in flowing white veil at Photo Park Studio" style="object-position:50% 22%" loading="lazy" />
+              </div>
+              <div class="cat-meta">
+                <div>
+                  <h3>Kids</h3>
+                  <p>Expressive childhood portraits with character</p>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </button>
+
+            <button type="button" class="media-trigger reveal" data-filter-jump="Family">
+              <div class="media-frame aspect-4-3">
+                <img src="./assets/aistudio/Screenshot_20261209_134752_Maps_616b819a.jpg" alt="Family of three seated together against floral studio arch backdrop" style="object-position:50% 24%" loading="lazy" />
+              </div>
+              <div class="cat-meta">
+                <div>
+                  <h3>Family</h3>
+                  <p>Warm heirlooms across generations</p>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </button>
+
+            <button type="button" class="media-trigger reveal" data-filter-jump="Wedding & Events">
+              <div class="media-frame aspect-4-3">
+                <img src="./assets/aistudio/Screenshot_20261209_134715_Maps_1f8103f7.jpg" alt="Couple walking hand in hand beneath falling red rose petals" style="object-position:50% 18%" loading="lazy" />
+              </div>
+              <div class="cat-meta">
+                <div>
+                  <h3>Wedding &amp; Events</h3>
+                  <p>Couples, cultural traditions, and celebrations</p>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </button>
+
+            <button type="button" class="media-trigger reveal" data-filter-jump="Commercial">
+              <div class="media-frame aspect-4-3">
+                <img src="./assets/aistudio/Screenshot_20261209_135007_Maps_03574299.jpg" alt="Fine pearl and gemstone necklace photographed in studio" style="object-position:50% 50%" loading="lazy" />
+              </div>
+              <div class="cat-meta">
+                <div>
+                  <h3>Commercial</h3>
+                  <p>Product precision and editorial portraiture</p>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Asymmetric Portfolio Gallery & Filterable Archive -->
+      <section id="portfolio" class="section">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="eyebrow">Portfolio Archive</p>
+              <h2 class="section-heading" style="margin-top:8px;">Curated Studio Photography</h2>
+            </div>
+            <a href="#contact" class="btn btn-outline-dark">Book a Session</a>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter portfolio by category" id="gallery-tabs"></div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. Wedding & Event Photography Spotlight -->
+      <section class="section section-dark">
+        <div class="container">
+          <div class="section-header-row reveal" style="margin-bottom:52px;">
+            <div style="max-width:660px;">
+              <p class="eyebrow" style="color:var(--beige);">Weddings &amp; Celebrations</p>
+              <h2 class="section-heading" style="color:var(--white); margin-top:10px;">
+                Heritage, Couple Portraiture &amp; Cultural Grace
+              </h2>
+            </div>
+            <div style="max-width:440px;">
+              <p style="font-size:0.95rem; color:var(--beige); line-height:1.7;">
+                From pre-wedding couple stories and bridal lehenga portraits to classical stage milestones, we compose celebratory frames with timeless restraint.
+              </p>
+            </div>
+          </div>
+
+          <div class="wedding-grid">
+            <button type="button" class="media-trigger reveal" data-open-id="wed-rose-petals">
+              <div class="media-frame aspect-3-4" style="background:#262320;">
+                <img src="./assets/aistudio/Screenshot_20261209_134715_Maps_1f8103f7.jpg" alt="Couple walking beneath falling red rose petals" style="object-position:50% 18%" loading="lazy" />
+              </div>
+              <h3 style="margin-top:14px; font-size:1.15rem; color:var(--white);">Promenade Amid Rose Petals</h3>
+              <p style="font-size:0.78rem; color:var(--beige); margin-top:4px;">Wedding &amp; Events</p>
+            </button>
+
+            <button type="button" class="media-trigger reveal" data-open-id="wed-teal-lehenga">
+              <div class="media-frame aspect-3-4" style="background:#262320;">
+                <img src="./assets/aistudio/Screenshot_20261209_134616_Maps_48e299a4.jpg" alt="Bridal festive portrait in embroidered teal lehenga" style="object-position:50% 18%" loading="lazy" />
+              </div>
+              <h3 style="margin-top:14px; font-size:1.15rem; color:var(--white);">Teal Embroidery Over-the-Shoulder</h3>
+              <p style="font-size:0.78rem; color:var(--beige); margin-top:4px;">Wedding &amp; Events</p>
+            </button>
+
+            <button type="button" class="media-trigger reveal" data-open-id="wed-monochrome-saree">
+              <div class="media-frame aspect-3-4" style="background:#262320;">
+                <img src="./assets/aistudio/Screenshot_20261209_135243_Maps_4e886b3b.jpg" alt="Monochrome traditional bridal portrait in white saree" style="object-position:50% 18%" loading="lazy" />
+              </div>
+              <h3 style="margin-top:14px; font-size:1.15rem; color:var(--white);">Monochrome Heritage Portrait</h3>
+              <p style="font-size:0.78rem; color:var(--beige); margin-top:4px;">Wedding &amp; Events</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Detailed Photography Services -->
+      <section id="services" class="section">
+        <div class="container">
+          <div style="max-width:680px; padding-bottom:36px; border-bottom:1px solid rgba(23,23,23,0.12);" class="reveal">
+            <p class="eyebrow">Studio Offerings</p>
+            <h2 class="section-heading" style="margin-top:10px;">Photography Services</h2>
+            <p class="body-lead" style="margin-top:14px;">
+              Thoughtfully composed portrait and commercial sessions in Samarth Nagar, Chhatrapati Sambhajinagar.
+            </p>
+          </div>
+
+          <div id="services-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. Why Choose Photo Park Studio -->
+      <section class="section section-parchment">
+        <div class="container">
+          <div style="max-width:640px; margin-bottom:48px;" class="reveal">
+            <p class="eyebrow">Our Craft</p>
+            <h2 class="section-heading" style="margin-top:8px;">
+              Why Families &amp; Brands Choose Photo Park Studio
+            </h2>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillar-card reveal">
+              <span style="font-size:0.75rem; letter-spacing:0.18em; color:var(--charcoal-soft);">01.</span>
+              <h3 style="font-size:1.25rem; margin-top:10px;">Unhurried Comfort</h3>
+              <p style="font-size:0.9rem; color:var(--charcoal-soft); margin-top:10px;">
+                Sessions are paced around the comfort of expectant mothers, newborns, and young children—never rushed.
+              </p>
+            </div>
+            <div class="pillar-card reveal">
+              <span style="font-size:0.75rem; letter-spacing:0.18em; color:var(--charcoal-soft);">02.</span>
+              <h3 style="font-size:1.25rem; margin-top:10px;">Intentional Lighting</h3>
+              <p style="font-size:0.9rem; color:var(--charcoal-soft); margin-top:10px;">
+                Controlled studio lighting and clean compositions keep attention on genuine emotion, expression, and detail.
+              </p>
+            </div>
+            <div class="pillar-card reveal">
+              <span style="font-size:0.75rem; letter-spacing:0.18em; color:var(--charcoal-soft);">03.</span>
+              <h3 style="font-size:1.25rem; margin-top:10px;">Curated Styling &amp; Sets</h3>
+              <p style="font-size:0.9rem; color:var(--charcoal-soft); margin-top:10px;">
+                Thoughtfully prepared backdrops, wraps, and editorial props tailored to each portrait theme.
+              </p>
+            </div>
+            <div class="pillar-card reveal">
+              <span style="font-size:0.75rem; letter-spacing:0.18em; color:var(--charcoal-soft);">04.</span>
+              <h3 style="font-size:1.25rem; margin-top:10px;">Timeless Finishing</h3>
+              <p style="font-size:0.9rem; color:var(--charcoal-soft); margin-top:10px;">
+                Careful color grading and natural retouching designed to look classic today and years from now.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. About Photo Park Studio -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="intro-grid reveal" style="align-items:center;">
+            <div class="service-diptych">
+              <div class="media-frame aspect-4-5">
+                <img src="./assets/aistudio/Screenshot_20261209_134752_Maps_616b819a.jpg" alt="Family portrait at Photo Park Studio" style="object-position:50% 22%" loading="lazy" />
+              </div>
+              <div class="media-frame aspect-3-4" style="margin-bottom:20px;">
+                <img src="./assets/aistudio/Screenshot_20261209_134516_Maps_e3e91591.jpg" alt="Maternity portrait by studio window" style="object-position:50% 20%" loading="lazy" />
+              </div>
+            </div>
+
+            <div>
+              <p class="eyebrow">About the Studio</p>
+              <h2 class="section-heading" style="margin-top:10px;">
+                Photography is how fleeting seasons become family heirlooms.
+              </h2>
+              <p class="body-lead">
+                A photograph holds a quiet power: decades after a newborn has grown, or a celebration has passed, a single frame can return you to the exact warmth of that day. At Photo Park Studio in Samarth Nagar, Chhatrapati Sambhajinagar, our craft begins with patience—creating a calm space where families feel completely at ease.
+              </p>
+              <p class="body-lead" style="margin-top:16px;">
+                From pre-session wardrobe guidance and custom lighting setups to natural retouching and print-ready finishing, every stage of your portrait experience is handled attentively in-house.
+              </p>
+
+              <div style="margin-top:32px; padding:24px 28px; background:var(--white); border:1px solid rgba(23,23,23,0.12); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px;">
+                <div>
+                  <p class="eyebrow">Client Impressions</p>
+                  <p style="font-family:var(--font-serif); font-size:1.25rem; margin-top:4px;">
+                    Read Verified Client Reviews on Google Maps
+                  </p>
+                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Photo+Park+Studio+Samarth+Nagar+Chhatrapati+Sambhajinagar+Maharashtra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-dark"
+                >
+                  View on Google Maps ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Contact & Booking Inquiry Section -->
+      <section id="contact" class="section section-muted">
+        <div class="container">
+          <div style="max-width:680px; padding-bottom:36px; border-bottom:1px solid rgba(23,23,23,0.12);" class="reveal">
+            <p class="eyebrow">Inquiries &amp; Studio Visit</p>
+            <h2 class="section-heading" style="margin-top:10px;">Contact &amp; Booking Request</h2>
+            <p class="body-lead" style="margin-top:14px;">
+              Submit a photography session inquiry or reach our Samarth Nagar studio directly by phone or WhatsApp. Appointments are finalized only after studio confirmation.
+            </p>
+          </div>
+
+          <div class="contact-grid" style="margin-top:44px;">
+            <aside style="display:grid; gap:32px;">
+              <div>
+                <h3 style="font-size:1.5rem;">Studio Details</h3>
+                <p style="margin-top:12px; font-size:0.95rem; color:var(--charcoal-soft);">
+                  <strong style="color:var(--charcoal);">Photo Park Studio</strong><br />
+                  Samarth Nagar, Chhatrapati Sambhajinagar, Maharashtra, India
+                </p>
+                <p style="margin-top:10px; font-size:0.95rem;">
+                  Phone: <a href="tel:+917507193291" style="text-decoration:underline;">+91 75071 93291</a>
+                </p>
+                <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:12px;">
+                  <a href="tel:+917507193291" class="btn btn-dark">Call +91 75071 93291</a>
+                  <a
+                    href="https://wa.me/917507193291?text=Hello%20Photo%20Park%20Studio%2C%20I%20would%20like%20to%20inquire%20about%20booking%20a%20photography%20session."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-dark"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div style="padding:24px; background:var(--parchment); border:1px solid rgba(23,23,23,0.1);">
+                <h3 style="font-size:1.25rem;">Studio Hours</h3>
+                <div style="margin-top:14px; display:grid; gap:10px; font-size:0.9rem;">
+                  <div style="display:flex; justify-content:space-between; gap:12px; padding-bottom:8px; border-bottom:1px solid rgba(23,23,23,0.1);">
+                    <span>Monday – Saturday</span>
+                    <span style="color:var(--charcoal-soft);">10:00 AM – 8:00 PM</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; gap:12px;">
+                    <span>Sunday</span>
+                    <span style="color:var(--charcoal-soft);">By Prior Appointment</span>
+                  </div>
+                </div>
+                <p style="margin-top:12px; font-size:0.78rem; color:var(--charcoal-soft);">
+                  Studio sessions are scheduled by appointment. Call or message ahead to confirm availability.
+                </p>
+              </div>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <h3 style="font-size:1.4rem;">Location Map</h3>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Photo+Park+Studio+Samarth+Nagar+Chhatrapati+Sambhajinagar+Maharashtra"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="font-size:0.72rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; text-decoration:underline;"
+                  >
+                    Open Maps ↗
+                  </a>
+                </div>
+                <div class="map-frame">
+                  <iframe
+                    title="Photo Park Studio Samarth Nagar Location Map"
+                    src="https://maps.google.com/maps?q=Samarth%20Nagar%2C%20Chhatrapati%20Sambhajinagar%2C%20Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </aside>
+
+            <div class="form-panel" id="booking-panel">
+              <form id="booking-form" novalidate style="display:grid; gap:20px;">
+                <div style="padding-bottom:14px; border-bottom:1px solid rgba(23,23,23,0.1);">
+                  <h3 style="font-size:1.75rem;">Photoshoot Inquiry Form</h3>
+                  <p style="font-size:0.875rem; color:var(--charcoal-soft); margin-top:4px;">
+                    Share your preferred session details below. Required fields are marked with *.
+                  </p>
+                </div>
+
+                <div id="form-alert" class="alert-error" role="alert" style="display:none;"></div>
+
+                <div class="form-row-2">
+                  <div>
+                    <label for="f-name" class="field-label">Full Name *</label>
+                    <input id="f-name" name="name" type="text" required class="field-input" placeholder="Your name" />
+                    <p id="err-name" class="field-error" style="display:none;"></p>
+                  </div>
+                  <div>
+                    <label for="f-phone" class="field-label">Phone / WhatsApp Number *</label>
+                    <input id="f-phone" name="phone" type="tel" required class="field-input" placeholder="+91 98XXX XXXXX" />
+                    <p id="err-phone" class="field-error" style="display:none;"></p>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div>
+                    <label for="f-email" class="field-label">Email Address (Optional)</label>
+                    <input id="f-email" name="email" type="email" class="field-input" placeholder="you@example.com" />
+                    <p id="err-email" class="field-error" style="display:none;"></p>
+                  </div>
+                  <div>
+                    <label for="f-service" class="field-label">Photography Service *</label>
+                    <select id="f-service" name="service" required class="field-input">
+                      <option value="Maternity Photography">Maternity Photography</option>
+                      <option value="Newborn Photography">Newborn Photography</option>
+                      <option value="Kids Photography">Kids Photography</option>
+                      <option value="Family Photography">Family Photography</option>
+                      <option value="Wedding & Event Photography">Wedding &amp; Event Photography</option>
+                      <option value="Commercial Photography">Commercial Photography</option>
+                      <option value="General Studio Consultation">General Studio Consultation</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div>
+                    <label for="f-date" class="field-label">Preferred Date *</label>
+                    <input id="f-date" name="preferredDate" type="date" required class="field-input" />
+                    <p id="err-date" class="field-error" style="display:none;"></p>
+                  </div>
+                  <div>
+                    <label for="f-time" class="field-label">Preferred Time *</label>
+                    <select id="f-time" name="preferredTime" required class="field-input">
+                      <option value="Morning (10:00 AM – 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
+                      <option value="Afternoon (1:00 PM – 4:30 PM)">Afternoon (1:00 PM – 4:30 PM)</option>
+                      <option value="Evening (4:30 PM – 7:30 PM)">Evening (4:30 PM – 7:30 PM)</option>
+                      <option value="Flexible / Call to Decide">Flexible / Call to Decide</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="f-message" class="field-label">Session Notes &amp; Ideas</label>
+                  <textarea id="f-message" name="message" rows="4" class="field-input" placeholder="Share baby's age, family members joining, or preferred themes..."></textarea>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:6px;">
+                  <p style="font-size:0.78rem; color:var(--charcoal-soft); max-width:340px;">
+                    Submitting sends a booking request. Appointments are finalized only after studio confirmation.
+                  </p>
+                  <button type="submit" id="submit-btn" class="btn btn-dark">Submit Booking Request</button>
+                </div>
+              </form>
+
+              <div id="booking-confirmation" role="status" aria-live="polite" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p style="font-family:var(--font-serif); font-size:1.65rem; color:var(--white);">Photo Park Studio</p>
+            <p style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--beige); margin-top:4px;">The Creative Studio</p>
+            <p style="margin-top:16px; font-size:0.9rem; color:var(--beige); max-width:380px;">
+              Capturing life's most precious memories with care, creativity and timeless photography in Samarth Nagar, Chhatrapati Sambhajinagar.
+            </p>
+            <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:12px;">
+              <a href="tel:+917507193291" class="btn btn-outline-light">+91 75071 93291</a>
+              <a
+                href="https://wa.me/917507193291?text=Hello%20Photo%20Park%20Studio%2C%20I%20would%20like%20to%20inquire%20about%20a%20photoshoot."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-light"
+              >
+                WhatsApp Studio
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow" style="color:var(--beige);">Explore</p>
+            <ul style="list-style:none; padding:0; margin:16px 0 0; display:grid; gap:10px; font-size:0.9rem;">
+              <li><a href="#top">Home</a></li>
+              <li><a href="#portfolio">Portfolio Gallery</a></li>
+              <li><a href="#services">Photography Services</a></li>
+              <li><a href="#about">About the Studio</a></li>
+              <li><a href="#contact">Contact &amp; Booking</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="eyebrow" style="color:var(--beige);">Visit Us</p>
+            <p style="margin-top:16px; font-size:0.9rem; color:rgba(244,240,232,0.88);">
+              Samarth Nagar, Chhatrapati Sambhajinagar, Maharashtra, India
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Photo+Park+Studio+Samarth+Nagar+Chhatrapati+Sambhajinagar+Maharashtra"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="display:inline-block; margin-top:10px; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--beige); text-decoration:underline;"
+            >
+              Open in Google Maps ↗
+            </a>
+          </div>
+        </div>
+
+        <div style="padding-top:24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:0.75rem; color:var(--beige);">
+          <p>© <span id="footer-year"></span> Photo Park Studio. Samarth Nagar, Chhatrapati Sambhajinagar.</p>
+          <p>By appointment &amp; studio inquiry · +91 75071 93291</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Fullscreen Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen image viewer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div id="lb-meta" style="font-size:0.75rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--beige);"></div>
+        <button type="button" id="lb-close" class="icon-btn" aria-label="Close fullscreen viewer">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" id="lb-prev" class="icon-btn" aria-label="Previous photograph">‹</button>
+        <img id="lb-img" src="" alt="" />
+        <button type="button" id="lb-next" class="icon-btn" aria-label="Next photograph">›</button>
+      </div>
+      <div style="border-top:1px solid rgba(244,240,232,0.15); padding-top:14px;">
+        <h3 id="lb-title" style="color:var(--white); font-size:1.2rem;"></h3>
+        <p style="font-size:0.75rem; color:var(--beige); margin-top:2px;">Photo Park Studio · Chhatrapati Sambhajinagar</p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const PORTFOLIO = [
+          { id: 'nb-lavender-bowl', title: 'Peaceful Slumber in Lavender Knit', category: 'Newborn', src: './assets/aistudio/Screenshot_20261209_134251_Maps_8ab9d9df.jpg', alt: 'Sleeping newborn baby in lavender knit cap and onesie nestled in rustic bowl', aspect: 'landscape', focal: '50% 42%' },
+          { id: 'mat-crimson-arch', title: 'Crimson Gown by the Arch Window', category: 'Maternity', src: './assets/aistudio/Screenshot_20261209_134516_Maps_e3e91591.jpg', alt: 'Expectant mother in flowing red maternity gown before arched studio window', aspect: 'portrait', focal: '50% 20%' },
+          { id: 'kids-white-veil', title: 'Whispering Veil Portrait', category: 'Kids', src: './assets/aistudio/Screenshot_20261209_135028_Maps_e1e4f686.jpg', alt: 'Young girl smiling under a flowing white tulle veil in studio light', aspect: 'landscape', focal: '50% 22%' },
+          { id: 'fam-floral-arch', title: 'Family Together Beneath the Arch', category: 'Family', src: './assets/aistudio/Screenshot_20261209_134752_Maps_616b819a.jpg', alt: 'Parents and young daughter seated together against floral studio arch', aspect: 'portrait', focal: '50% 24%' },
+          { id: 'wed-rose-petals', title: 'Promenade Amid Rose Petals', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_134715_Maps_1f8103f7.jpg', alt: 'Couple walking hand in hand beneath falling red rose petals', aspect: 'portrait', focal: '50% 18%' },
+          { id: 'com-pearl-necklace', title: 'Heirloom Pearl & Gemstone Study', category: 'Commercial', src: './assets/aistudio/Screenshot_20261209_135007_Maps_03574299.jpg', alt: 'Close-up commercial studio photograph of layered pearl and gemstone necklace', aspect: 'wide', focal: '50% 50%' },
+          { id: 'nb-mustard-cradle', title: 'Morning Smile in Cane Cradle', category: 'Newborn', src: './assets/aistudio/Screenshot_20261209_134549_Maps_b29c860d.jpg', alt: 'Baby with white bow headband smiling from a cane cradle with floral accents', aspect: 'landscape', focal: '50% 25%' },
+          { id: 'nb-black-drape', title: 'Little Eyes in Studio Contrast', category: 'Newborn', src: './assets/aistudio/Screenshot_20261209_134257_Maps_4008c9da.jpg', alt: 'Infant resting on textured black drape in front of floral arch backdrop', aspect: 'landscape', focal: '50% 38%' },
+          { id: 'mat-lavender-floral', title: 'Lavender Tulle & Botanical Crown', category: 'Maternity', src: './assets/aistudio/Screenshot_20261209_134338_Maps_e3c465c8.jpg', alt: 'Expectant mother in lavender tulle gown wearing a floral crown', aspect: 'portrait', focal: '50% 20%' },
+          { id: 'mat-hands-embrace', title: 'Gentle Hands, Shared Anticipation', category: 'Maternity', src: './assets/aistudio/Screenshot_20261209_135142_Maps_26ce08aa.jpg', alt: 'Close-up maternity frame of parents cradling baby bump', aspect: 'portrait', focal: '50% 45%' },
+          { id: 'kids-floral-crown', title: 'Little Grace in White Tulle', category: 'Kids', src: './assets/aistudio/Screenshot_20261209_134400_Maps_ca06eb19.jpg', alt: 'Toddler girl in white tulle dress and rose crown beside studio florals', aspect: 'portrait', focal: '50% 22%' },
+          { id: 'kids-tricolor-pride', title: 'Young Spirit with the Tricolor', category: 'Kids', src: './assets/aistudio/Screenshot_20261209_134543_Maps_6cd01798.jpg', alt: 'Young girl holding the Indian national flag in clean studio portrait', aspect: 'portrait', focal: '50% 20%' },
+          { id: 'fam-sibling-bond', title: 'Siblings in Pure White', category: 'Family', src: './assets/aistudio/Screenshot_20261209_135120_Maps_9422f952.jpg', alt: 'Brother carrying little sister in coordinated white knitwear', aspect: 'landscape', focal: '50% 22%' },
+          { id: 'wed-teal-lehenga', title: 'Teal Embroidery Over-the-Shoulder', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_134616_Maps_48e299a4.jpg', alt: 'Bridal festive studio portrait in embroidered teal lehenga', aspect: 'portrait', focal: '50% 18%' },
+          { id: 'wed-classical-mudra', title: 'Classical Grace in Green & Gold', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_135205_Maps_bde7d958.jpg', alt: 'Classical Bharatanatyam dancer framing mudra against cobalt backdrop', aspect: 'landscape', focal: '50% 25%' },
+          { id: 'wed-monochrome-saree', title: 'Monochrome Heritage Portrait', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_135243_Maps_4e886b3b.jpg', alt: 'Black-and-white studio portrait of smiling woman in traditional saree', aspect: 'portrait', focal: '50% 18%' },
+          { id: 'wed-golden-portrait', title: 'Festive Radiance in Green & Crimson', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_134408_Maps_ab097a85.jpg', alt: 'Traditional portrait wearing maang tikka and embroidered lehenga', aspect: 'portrait', focal: '50% 22%' },
+          { id: 'wed-classical-profile', title: 'Bharatanatyam Expression Study', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_134622_Maps_d455797d.jpg', alt: 'Portrait of classical dancer in silk costume and temple jewellery', aspect: 'landscape', focal: '50% 22%' },
+          { id: 'wed-dance-motion', title: 'Double-Exposure Classical Movement', category: 'Wedding & Events', src: './assets/aistudio/Screenshot_20261209_135104_Maps_576e15c2.jpg', alt: 'Double-exposure photograph of classical dancer arm positions', aspect: 'landscape', focal: '50% 28%' },
+          { id: 'com-executive-portrait', title: 'Tailored Studio Portrait', category: 'Commercial', src: './assets/aistudio/Screenshot_20261209_134732_Maps_3ca10dff.jpg', alt: 'Executive studio portrait of gentleman in charcoal blazer', aspect: 'portrait', focal: '50% 18%' },
+          { id: 'com-botanical-dew', title: 'Macro Light & Dew Study', category: 'Commercial', src: './assets/aistudio/Screenshot_20261209_134847_Maps_ce9bbd29.jpg', alt: 'Macro study of water droplets resting on a botanical leaf', aspect: 'portrait', focal: '50% 50%' }
+        ];
+
+        const SERVICES = [
+          {
+            title: 'Maternity Photography',
+            subtitle: 'Poised, intimate portraits before arrival',
+            desc: 'A calm, celebratory portrait experience designed to highlight the quiet anticipation of motherhood—whether solo, with a partner, or including older siblings.',
+            focus: ['Flowing studio gowns & curated floral sets', 'Guided posing for comfort and grace', 'Partner & family detail compositions'],
+            img1: './assets/aistudio/Screenshot_20261209_134516_Maps_e3e91591.jpg',
+            img2: './assets/aistudio/Screenshot_20261209_134338_Maps_e3c465c8.jpg'
+          },
+          {
+            title: 'Newborn Photography',
+            subtitle: 'Gentle, baby-led early portraits',
+            desc: 'Patiently paced studio sessions crafted around feeding and soothing rhythms, using soft textures, warm wraps, and safe, attentive setups.',
+            focus: ['Soft knit wraps, cradles & botanical accents', 'Unhurried, baby-first session pacing', 'Tiny hands, expressions & family keepsakes'],
+            img1: './assets/aistudio/Screenshot_20261209_134251_Maps_8ab9d9df.jpg',
+            img2: './assets/aistudio/Screenshot_20261209_134549_Maps_b29c860d.jpg'
+          },
+          {
+            title: 'Kids Photography',
+            subtitle: 'Playful presence, natural expressions',
+            desc: 'From milestone birthdays to expressive studio themes, our kids sessions invite curiosity and authentic smiles in a relaxed studio space.',
+            focus: ['Milestone & birthday portrait themes', 'Natural movement & candid expression', 'Classic studio lighting with vibrant clarity'],
+            img1: './assets/aistudio/Screenshot_20261209_135028_Maps_e1e4f686.jpg',
+            img2: './assets/aistudio/Screenshot_20261209_134400_Maps_ca06eb19.jpg'
+          },
+          {
+            title: 'Family Photography',
+            subtitle: 'Portraits built to stay on your walls',
+            desc: 'Thoughtfully composed portraits for parents, children, siblings, and extended generations—celebrating connection without stiff, overly posed framing.',
+            focus: ['Parents, siblings & multi-generational groupings', 'Balanced studio backdrops and clean tonal palettes', 'Print-ready framing for home display'],
+            img1: './assets/aistudio/Screenshot_20261209_134752_Maps_616b819a.jpg',
+            img2: './assets/aistudio/Screenshot_20261209_135120_Maps_9422f952.jpg'
+          },
+          {
+            title: 'Wedding & Event Photography',
+            subtitle: 'Couples, cultural grace & celebrations',
+            desc: 'Refined visual storytelling for pre-wedding couple portraits, traditional attire sessions, classical dance milestones, and cherished family gatherings.',
+            focus: ['Couple & pre-wedding editorial portraits', 'Traditional attire & cultural stage portraiture', 'Celebration & ceremony coverage on inquiry'],
+            img1: './assets/aistudio/Screenshot_20261209_134715_Maps_1f8103f7.jpg',
+            img2: './assets/aistudio/Screenshot_20261209_134616_Maps_48e299a4.jpg'
+          },
+          {
+            title: 'Commercial Photography',
+            subtitle: 'Products, craft & executive portraiture',
+            desc: 'Clean, high-detail photography for jewellery, artisanal products, brand lookbooks, and professional executive portraits tailored to your visual identity.',
+            focus: ['Jewellery & fine product macro detail', 'Executive & creative founder portraits', 'Consistent lighting for brand catalogs'],
+            img1: './assets/aistudio/Screenshot_20261209_135007_Maps_03574299.jpg',
+            img2: './assets/aistudio/Screenshot_20261209_134732_Maps_3ca10dff.jpg'
+          }
+        ];
+
+        const CATEGORIES = ['All', 'Maternity', 'Newborn', 'Kids', 'Family', 'Wedding & Events', 'Commercial'];
+        let activeCategory = 'All';
+        let currentFiltered = PORTFOLIO.slice();
+        let lightboxIndex = -1;
+
+        document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+
+        // Header scroll state & mobile drawer
+        const header = document.getElementById('site-header');
+        const headerCta = document.getElementById('header-cta');
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+
+        function syncHeader() {
+          const scrolled = window.scrollY > 48 || mobileDrawer.classList.contains('open');
+          header.classList.toggle('scrolled', scrolled);
+          headerCta.classList.toggle('btn-light', !scrolled);
+          headerCta.classList.toggle('btn-dark', scrolled);
+        }
+
+        window.addEventListener('scroll', syncHeader, { passive: true });
+        syncHeader();
+
+        mobileBtn.addEventListener('click', function () {
+          const open = mobileDrawer.classList.toggle('open');
+          mobileBtn.setAttribute('aria-expanded', String(open));
+          syncHeader();
+        });
+
+        document.querySelectorAll('[data-mobile-link]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            mobileDrawer.classList.remove('open');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            syncHeader();
+          });
+        });
+
+        // Render Gallery Tabs & Asymmetric Grid
+        const tabsEl = document.getElementById('gallery-tabs');
+        const gridEl = document.getElementById('gallery-grid');
+
+        function renderTabs() {
+          tabsEl.innerHTML = '';
+          CATEGORIES.forEach(function (cat) {
+            const count = cat === 'All' ? PORTFOLIO.length : PORTFOLIO.filter(function (i) { return i.category === cat; }).length;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'filter-tab' + (cat === activeCategory ? ' active' : '');
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', String(cat === activeCategory));
+            btn.textContent = cat + ' (' + count + ')';
+            btn.addEventListener('click', function () {
+              activeCategory = cat;
+              renderTabs();
+              renderGallery();
+            });
+            tabsEl.appendChild(btn);
+          });
+        }
+
+        function getLayoutClasses(idx, aspect) {
+          const pattern = idx % 7;
+          if (pattern === 0) return { col: 'span-7', ratio: aspect === 'portrait' ? 'aspect-4-5' : 'aspect-16-10' };
+          if (pattern === 1) return { col: 'span-5', ratio: aspect === 'wide' ? 'aspect-4-3' : 'aspect-3-4' };
+          if (pattern === 2 || pattern === 3 || pattern === 4) return { col: 'span-4', ratio: aspect === 'landscape' || aspect === 'wide' ? 'aspect-4-3' : 'aspect-3-4' };
+          if (pattern === 5) return { col: 'span-5', ratio: aspect === 'landscape' ? 'aspect-4-3' : 'aspect-3-4' };
+          return { col: 'span-7', ratio: aspect === 'portrait' ? 'aspect-4-5' : 'aspect-16-10' };
+        }
+
+        function renderGallery() {
+          currentFiltered = activeCategory === 'All'
+            ? PORTFOLIO.slice()
+            : PORTFOLIO.filter(function (i) { return i.category === activeCategory; });
+
+          gridEl.innerHTML = '';
+          currentFiltered.forEach(function (item, idx) {
+            const layout = getLayoutClasses(idx, item.aspect);
+            const art = document.createElement('article');
+            art.className = layout.col;
+            art.innerHTML =
+              '<button type="button" class="media-trigger" aria-label="View ' + item.title + ' fullscreen">' +
+              '<div class="media-frame ' + layout.ratio + '">' +
+              '<img src="' + item.src + '" alt="' + item.alt + '" loading="lazy" style="object-position:' + item.focal + '" />' +
+              '</div>' +
+              '<div class="plate-caption">' +
+              '<h3>' + item.title + '</h3>' +
+              '<span class="plate-cat">' + item.category + '</span>' +
+              '</div>' +
+              '</button>';
+            art.querySelector('button').addEventListener('click', function () {
+              openLightbox(currentFiltered, idx);
+            });
+            gridEl.appendChild(art);
+          });
+        }
+
+        renderTabs();
+        renderGallery();
+
+        // Category cards jump straight to filtered portfolio
+        document.querySelectorAll('[data-filter-jump]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCategory = btn.getAttribute('data-filter-jump') || 'All';
+            renderTabs();
+            renderGallery();
+            document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        // Wedding spotlight lightbox triggers
+        document.querySelectorAll('[data-open-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const targetId = btn.getAttribute('data-open-id');
+            const idx = PORTFOLIO.findIndex(function (i) { return i.id === targetId; });
+            openLightbox(PORTFOLIO, idx >= 0 ? idx : 0);
+          });
+        });
+
+        // Render Services
+        const servicesEl = document.getElementById('services-list');
+        SERVICES.forEach(function (svc, idx) {
+          const row = document.createElement('div');
+          row.className = 'service-row reveal' + (idx % 2 === 1 ? ' reverse' : '');
+          const focusItems = svc.focus.map(function (f) { return '<li>— ' + f + '</li>'; }).join('');
+          row.innerHTML =
+            '<div class="service-media service-diptych">' +
+            '<div class="media-frame aspect-4-5"><img src="' + svc.img1 + '" alt="' + svc.title + '" style="object-position:50% 20%" loading="lazy" /></div>' +
+            '<div class="media-frame aspect-3-4" style="margin-bottom:20px;"><img src="' + svc.img2 + '" alt="' + svc.title + '" style="object-position:50% 20%" loading="lazy" /></div>' +
+            '</div>' +
+            '<div class="service-copy">' +
+            '<span class="eyebrow">0' + (idx + 1) + '.</span>' +
+            '<h3 style="font-size:clamp(1.75rem, 2.5vw, 2.35rem); margin-top:8px;">' + svc.title + '</h3>' +
+            '<p style="font-family:var(--font-serif); font-style:italic; color:var(--charcoal-soft); margin-top:6px; font-size:1.1rem;">' + svc.subtitle + '</p>' +
+            '<p style="margin-top:18px; color:var(--charcoal-soft); line-height:1.75;">' + svc.desc + '</p>' +
+            '<ul class="service-focus">' + focusItems + '</ul>' +
+            '<div style="margin-top:26px;">' +
+            '<button type="button" class="btn btn-dark" data-book-service="' + svc.title + '">Inquire About This Session →</button>' +
+            '</div>' +
+            '</div>';
+          servicesEl.appendChild(row);
+        });
+
+        document.querySelectorAll('[data-book-service]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const service = btn.getAttribute('data-book-service');
+            const select = document.getElementById('f-service');
+            if (service && select) select.value = service;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        // Lightbox logic
+        const lbEl = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const lbTitle = document.getElementById('lb-title');
+        const lbMeta = document.getElementById('lb-meta');
+        let lbList = PORTFOLIO;
+        let touchX = null;
+
+        function renderLightboxFrame() {
+          const item = lbList[lightboxIndex];
+          if (!item) return;
+          lbImg.src = item.src;
+          lbImg.alt = item.alt;
+          lbTitle.textContent = item.title;
+          lbMeta.textContent = item.category + ' · ' + String(lightboxIndex + 1).padStart(2, '0') + ' / ' + String(lbList.length).padStart(2, '0');
+        }
+
+        function openLightbox(list, index) {
+          lbList = list;
+          lightboxIndex = index;
+          renderLightboxFrame();
+          lbEl.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+          lbEl.classList.remove('open');
+          document.body.style.overflow = '';
+          lightboxIndex = -1;
+        }
+
+        function stepLightbox(delta) {
+          if (lightboxIndex < 0 || lbList.length === 0) return;
+          lightboxIndex = (lightboxIndex + delta + lbList.length) % lbList.length;
+          renderLightboxFrame();
+        }
+
+        document.getElementById('lb-close').addEventListener('click', closeLightbox);
+        document.getElementById('lb-prev').addEventListener('click', function () { stepLightbox(-1); });
+        document.getElementById('lb-next').addEventListener('click', function () { stepLightbox(1); });
+        lbEl.addEventListener('click', function (e) { if (e.target === lbEl) closeLightbox(); });
+        lbEl.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+        lbEl.addEventListener('touchend', function (e) {
+          if (touchX === null) return;
+          const dx = e.changedTouches[0].clientX - touchX;
+          if (Math.abs(dx) > 48) stepLightbox(dx > 0 ? -1 : 1);
+          touchX = null;
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (!lbEl.classList.contains('open')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        // Booking Inquiry Form validation + progressive submission
+        const dateInput = document.getElementById('f-date');
+        const todayStr = new Date().toISOString().slice(0, 10);
+        dateInput.min = todayStr;
+
+        const formEl = document.getElementById('booking-form');
+        const alertEl = document.getElementById('form-alert');
+        const confirmEl = document.getElementById('booking-confirmation');
+        const submitBtn = document.getElementById('submit-btn');
+
+        function setFieldErr(id, msg) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = msg || '';
+          el.style.display = msg ? 'block' : 'none';
+        }
+
+        formEl.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          alertEl.style.display = 'none';
+          setFieldErr('err-name', '');
+          setFieldErr('err-phone', '');
+          setFieldErr('err-email', '');
+          setFieldErr('err-date', '');
+
+          const payload = {
+            name: document.getElementById('f-name').value.trim(),
+            phone: document.getElementById('f-phone').value.trim(),
+            email: document.getElementById('f-email').value.trim(),
+            service: document.getElementById('f-service').value,
+            preferredDate: dateInput.value,
+            preferredTime: document.getElementById('f-time').value,
+            message: document.getElementById('f-message').value.trim()
+          };
+
+          let hasErr = false;
+          if (payload.name.length < 2) {
+            setFieldErr('err-name', 'Please enter your full name (at least 2 characters).');
+            hasErr = true;
+          }
+          const digits = payload.phone.replace(/\D/g, '');
+          if (digits.length < 10 || digits.length > 15) {
+            setFieldErr('err-phone', 'Please enter a valid 10-digit phone or WhatsApp number.');
+            hasErr = true;
+          }
+          if (payload.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+            setFieldErr('err-email', 'Please enter a valid email address or leave blank.');
+            hasErr = true;
+          }
+          if (!payload.preferredDate || payload.preferredDate < todayStr) {
+            setFieldErr('err-date', 'Please choose today or an upcoming date.');
+            hasErr = true;
+          }
+
+          if (hasErr) {
+            alertEl.textContent = 'Please review the highlighted fields before submitting your request.';
+            alertEl.style.display = 'block';
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending Request...';
+
+          let referenceId = 'PPS-' + todayStr.replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
+          try {
+            const res = await fetch('/api/inquiries', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+              const json = await res.json();
+              if (json.referenceId) referenceId = json.referenceId;
+            }
+          } catch {
+            // When hosted statically on WordPress/cPanel without /api/inquiries,
+            // proceed cleanly with direct WhatsApp confirmation dispatch.
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Booking Request';
+          }
+
+          const waText = encodeURIComponent(
+            'Hello Photo Park Studio, booking request ' + referenceId +
+            ' for ' + payload.service +
+            ' on ' + payload.preferredDate + ' (' + payload.preferredTime + ').' +
+            ' Name: ' + payload.name + ', Phone: ' + payload.phone +
+            (payload.message ? ', Notes: ' + payload.message : '')
+          );
+
+          formEl.style.display = 'none';
+          confirmEl.style.display = 'block';
+          confirmEl.innerHTML =
+            '<p class="eyebrow">Booking Request Prepared · Pending Studio Confirmation</p>' +
+            '<h3 style="font-size:2rem; margin-top:6px;">Thank You, ' + payload.name.replace(/</g, '&lt;') + '</h3>' +
+            '<p style="margin-top:14px; color:var(--charcoal-soft);">Reference <strong style="color:var(--charcoal);">' + referenceId + '</strong>. Please note this does not reserve a slot until our studio confirms availability with you at <strong>' + payload.phone.replace(/</g, '&lt;') + '</strong>.</p>' +
+            '<div style="margin-top:20px; padding:18px; background:var(--ivory); border:1px solid rgba(23,23,23,0.1); font-size:0.9rem; display:grid; gap:8px;">' +
+            '<div><strong>Service:</strong> ' + payload.service + '</div>' +
+            '<div><strong>Preferred Date:</strong> ' + payload.preferredDate + '</div>' +
+            '<div><strong>Preferred Time:</strong> ' + payload.preferredTime + '</div>' +
+            '</div>' +
+            '<div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px;">' +
+            '<a href="https://wa.me/917507193291?text=' + waText + '" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Send Summary via WhatsApp</a>' +
+            '<button type="button" id="reset-form-btn" class="btn btn-outline-dark">Submit Another Request</button>' +
+            '</div>';
+
+          document.getElementById('reset-form-btn').addEventListener('click', function () {
+            formEl.reset();
+            confirmEl.style.display = 'none';
+            formEl.style.display = 'grid';
+          });
+        });
+
+        // Subtle IntersectionObserver reveals
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('visible'); });
+        }
+      })();
+    </script>
+  </body>
+</html>
