@@ -1,8 +1,12 @@
-
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
       "source": "/",
+      "destination": "/studiopark.html"
+    },
+    {
+      "source": "/((?!assets/|api/|.*\\.).*)",
       "destination": "/studiopark.html"
     }
   ]
